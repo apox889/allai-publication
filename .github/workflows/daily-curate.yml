@@ -1,0 +1,54 @@
+name: Daily AI Content Curation & Deploy
+
+on:
+  schedule:
+    # Runs every morning at 04:00 AM UTC (09:30 AM IST), 30 minutes before 10:00 AM
+    - cron: '0 4 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions UI
+
+permissions:
+  contents: write
+
+jobs:
+  curate-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Daily Curation Engine
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: |
+          python scripts/daily_curation.py
+
+      - name: Build Verification
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Commit and Push New Stories
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain src/content/news/ public/images/news/)" ]; then
+            git add src/content/news/ public/images/news/
+            git commit -m "content: automated daily AI signal update [skip ci]"
+            git push origin main
+            echo "Successfully pushed fresh daily stories to main. Vercel deployment triggered!"
+          else
+            echo "Working tree clean. No new stories needed committing today."
+          fi
