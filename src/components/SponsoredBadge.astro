@@ -1,0 +1,13 @@
+---
+interface Props {
+  sponsorName?: string;
+  disclosure?: string;
+}
+
+const { sponsorName, disclosure } = Astro.props;
+---
+
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300 shadow-sm" title={disclosure || (sponsorName ? `Sponsored by ${sponsorName}` : "Sponsored Content")}>
+  <span>Sponsored</span>
+  <span class="text-amber-700 text-[10px] cursor-help">ⓘ</span>
+</div>

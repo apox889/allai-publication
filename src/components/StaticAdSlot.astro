@@ -1,0 +1,16 @@
+---
+interface Props {
+  slotId?: string;
+  className?: string;
+}
+
+const { slotId = "horizontal-banner", className = "" } = Astro.props;
+---
+
+<div class={`ad-slot-container my-6 w-full max-w-2xl mx-auto ${className}`} data-slot={slotId}>
+  <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Advertisement</span>
+  <div class="w-full flex items-center justify-center text-xs text-slate-400 italic">
+    <!-- Ad Tag or EthicalAds / Carbon container will mount here with fixed height -->
+    <span>Reserved CLS-Safe Ad Slot (Zero Layout Shift)</span>
+  </div>
+</div>

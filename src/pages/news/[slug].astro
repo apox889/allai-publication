@@ -1,0 +1,130 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatChangedBox from '../../components/WhatChangedBox.astro';
+import CorrectionBanner from '../../components/CorrectionBanner.astro';
+import ArtifactsDrawer from '../../components/ArtifactsDrawer.astro';
+import SponsoredBadge from '../../components/SponsoredBadge.astro';
+import StaticAdSlot from '../../components/StaticAdSlot.astro';
+import NewsletterSubscribe from '../../components/NewsletterSubscribe.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('news');
+  return articles.map((article) => ({
+    params: { slug: article.slug || article.id.replace(/\.[^/.]+$/, '') },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const data = article.data;
+
+const formattedDate = new Date(data.published_at).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${data.title} — All AI`}
+  description={data.what_actually_changed}
+  ogType="article"
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <!-- Public Correction Banner (Conditional) -->
+    {data.corrections && data.corrections.length > 0 && (
+      <CorrectionBanner corrections={data.corrections} />
+    )}
+
+    <!-- Category & Metadata Header -->
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <div class="flex items-center gap-2">
+        <a
+          href={`/${data.category === 'news' ? '' : data.category}`}
+          class="px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200 uppercase tracking-wider"
+        >
+          {data.category.replace('-', ' ')}
+        </a>
+        <time datetime={new Date(data.published_at).toISOString()} class="text-xs text-slate-500">
+          {formattedDate}
+        </time>
+      </div>
+
+      {data.is_sponsored && (
+        <SponsoredBadge sponsorName={data.sponsor_name} disclosure={data.sponsor_disclosure} />
+      )}
+    </div>
+
+    <!-- Main Headline -->
+    <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+      {data.title}
+    </h1>
+
+    <!-- Sentence 1-2 Prominent Source Attribution (Rule II.iii) -->
+    <div class="p-3 bg-slate-100 rounded-lg text-xs text-slate-700 flex items-center justify-between gap-2 mb-6 border border-slate-200">
+      <div>
+        <span class="font-medium text-slate-500">{data.original_reporting.credit_prefix || 'Via'}:</span>{' '}
+        <a
+          href={data.original_reporting.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-slate-900 hover:text-emerald-700 underline inline-flex items-center gap-1"
+        >
+          <span>{data.original_reporting.outlet_name}</span>
+          <span class="text-[10px]">↗</span>
+        </a>
+      </div>
+      <span class="text-[11px] text-slate-400">By {data.author_slug}</span>
+    </div>
+
+    <!-- Mandatory "What Actually Changed" Signal Box (Rule I.i) -->
+    <WhatChangedBox text={data.what_actually_changed} />
+
+    <!-- Scannable Bullet Takeaways (Rule II.ii) -->
+    <div class="my-6 rounded-lg bg-white border border-slate-200 p-5 shadow-xs">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Key Technical Takeaways</h3>
+      <ul class="space-y-2 text-sm text-slate-800 pl-5 list-disc marker:text-emerald-500">
+        {data.key_takeaways.map((point) => (
+          <li class="leading-relaxed">{point}</li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Zero-CLS Mid-Article Ad Slot -->
+    <StaticAdSlot slotId="article-body-ad" />
+
+    <!-- Article Body (Strictly Concise Markdown) -->
+    <div class="prose prose-slate max-w-none prose-headings:font-bold prose-headings:text-slate-900 prose-a:text-emerald-700 hover:prose-a:text-emerald-800 prose-pre:bg-slate-950 prose-pre:text-slate-100 prose-code:font-mono prose-code:text-xs">
+      <Content />
+    </div>
+
+    <!-- Reproducible Artifacts Drawer (Rule I.iv) -->
+    {data.artifacts && data.artifacts.length > 0 && (
+      <ArtifactsDrawer artifacts={data.artifacts} />
+    )}
+
+    <!-- Standalone Value & Buy Me a Coffee Box (Rule I.v) -->
+    <div class="mt-12 rounded-xl border border-amber-200 bg-amber-50/70 p-6 text-center">
+      <h3 class="text-sm font-bold text-amber-950 uppercase tracking-wider mb-2">
+        Enjoyed reading with zero paywalls & zero popups?
+      </h3>
+      <p class="text-xs text-amber-900/90 max-w-md mx-auto mb-4 leading-relaxed">
+        All AI is an independent publication supported entirely by reader tips and clean, non-intrusive ads. Help us keep it free forever:
+      </p>
+      <a
+        href="https://buymeacoffee.com/allai"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-6 py-2.5 text-xs font-bold text-white hover:bg-amber-700 transition-colors shadow-sm"
+      >
+        <span>☕</span>
+        <span>Buy Us a Coffee</span>
+      </a>
+    </div>
+
+    <!-- Inline Weekly Newsletter Callout -->
+    <NewsletterSubscribe />
+  </article>
+</BaseLayout>

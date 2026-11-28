@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Masthead & Editorial Standards — All AI"
+  description="Verified author bios, editorial guidelines, AI usage disclosure, and physical contact information for All AI publication."
+>
+  <div class="border-b border-slate-200 bg-white py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+        Masthead & Editorial Standards
+      </h1>
+      <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+        We believe AI journalism is broken by anonymous affiliate farms, disguised sponsorships, and unverified summaries. Here is who we are and how we hold ourselves accountable.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+    <!-- Editorial Policy & 10 Corrections -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">The 10 Editorial Corrections We Enforce</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">1. "What Actually Changed" Line</h3>
+          <p class="text-slate-600">Every article leads with a high-contrast box explaining the real practical delta. Zero marketing adjectives.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">2. Curating "Quiet Releases"</h3>
+          <p class="text-slate-600">At least 30-50% of coverage is dedicated to overlooked open-source repos and unhyped papers with code.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">3. Amazon-Style Sponsored Tag</h3>
+          <p class="text-slate-600">Paid tools or placements are stamped with an unmissable sponsored pill. No disguised native ads.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">4. Reproducible Artifacts</h3>
+          <p class="text-slate-600">We don't just talk about software; we provide tested CLI commands, Colab links, and copyable configs.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">5. Standalone Value</h3>
+          <p class="text-slate-600">100% free full-text articles. No email walls, no premium tiers, no partial previews.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">6. Public Correction Logs</h3>
+          <p class="text-slate-600">When we make a mistake, we don't quietly edit. We pin a timestamped correction banner at the top of the post.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">7. Inverted Pyramid</h3>
+          <p class="text-slate-600">Core fact $\rightarrow$ What Changed $\rightarrow$ 3-5 scannable bullets. No winding SEO introductions.</p>
+        </div>
+        <div class="rounded-lg bg-white border border-slate-200 p-4">
+          <h3 class="font-bold text-emerald-800 mb-1">8. Prominent Source Credit</h3>
+          <p class="text-slate-600">Primary reporting outlets are credited in the first 2 sentences, never buried in the footer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Policy Disclosure -->
+    <section id="ai-policy" class="rounded-xl border border-emerald-300 bg-emerald-50/60 p-6 sm:p-8">
+      <div class="flex items-center gap-2 text-emerald-900 font-bold mb-3">
+        <span class="text-lg">🤖</span>
+        <h2 class="text-base sm:text-lg">Our Transparent AI Usage Disclosure</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed mb-4">
+        We utilize agentic AI assistants (including Google Antigravity and Claude) to discover changelogs, scrape open-source releases, and verify API responses across thousands of public repositories.
+      </p>
+      <div class="p-4 bg-white/90 rounded-lg border border-emerald-200 text-xs text-emerald-950 space-y-2">
+        <p><strong>Our Absolute Rule:</strong> AI is never permitted to publish unverified text or synthetic summaries autonomously. Every single benchmark, token price, and CLI command published on this site has been tested by an editor.</p>
+      </div>
+    </section>
+
+    <!-- Verified Team -->
+    <section class="space-y-6">
+      <h2 class="text-xl font-bold text-slate-900">Editorial Team</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-600 text-white font-bold text-base flex items-center justify-center shrink-0">
+            ED
+          </div>
+          <div class="text-xs">
+            <h3 class="font-bold text-sm text-slate-900">All AI Editorial Desk</h3>
+            <p class="text-slate-500 mb-2">Technical Research & Verification</p>
+            <p class="text-slate-600 leading-relaxed mb-3">
+              Specializing in local open-weights quantization, agent runtime architectures, and reproducible tooling audits.
+            </p>
+            <div class="flex items-center gap-3 text-emerald-700 font-medium">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
+              <span>•</span>
+              <a href="mailto:editor@allai.news" class="hover:underline">editor@allai.news</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Legal -->
+    <section class="rounded-xl border border-slate-200 bg-slate-100 p-6 text-xs text-slate-600 space-y-2">
+      <h3 class="font-bold text-slate-900 text-sm">Corrections & Direct Contact</h3>
+      <p>Spotted an error, unverified benchmark, or broken artifact in any of our reports? Email our editorial line immediately at <a href="mailto:corrections@allai.news" class="text-emerald-700 font-semibold underline">corrections@allai.news</a>. We log public corrections within 4 hours.</p>
+    </section>
+  </div>
+</BaseLayout>

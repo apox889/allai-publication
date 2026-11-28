@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import NewsletterSubscribe from '../components/NewsletterSubscribe.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('news');
+const filteredArticles = allArticles
+  .filter((art) => art.data.category === 'antigravity')
+  .sort((a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime());
+---
+
+<BaseLayout
+  title="Antigravity & Gemini Ecosystem — All AI"
+  description="Google DeepMind Antigravity, AGY CLI, agentic sidecars, multi-agent swarms, and Gemini advances."
+>
+  <div class="border-b border-slate-200 bg-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-semibold mb-3">
+          <span>Google DeepMind & AGY Hub</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Antigravity & AGY Ecosystem
+        </h1>
+        <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Developer guides, background sidecar configurations, multi-agent swarm architecture, and Gemini multimodal advances.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    {filteredArticles.length === 0 ? (
+      <div class="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
+        <p class="text-sm">No Antigravity articles published yet.</p>
+      </div>
+    ) : (
+      <div class="space-y-6">
+        {filteredArticles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    )}
+
+    <div class="mt-12">
+      <NewsletterSubscribe headline="Get Weekly Antigravity & Agent Tooling Updates" />
+    </div>
+  </div>
+</BaseLayout>
