@@ -14,14 +14,13 @@ const filteredArticles = allArticles
   title="Agentic Skills & Open-Source Repos — All AI"
   description="Curated directory of trending GitHub agent skills, Claude skills, Antigravity runbooks, Model Context Protocol servers, and zero-cost local AI setups."
 >
-  <!-- Hero Banner -->
   <div class="border-b border-slate-200 bg-white py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold mb-3 border border-teal-200">
           <span>🛠️ The Agentic Skills Hub</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
           Trending Agent Skills & Open Repos
         </h1>
         <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -30,20 +29,20 @@ const filteredArticles = allArticles
       </div>
 
       <!-- Quick Category Pills -->
-      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs">
           <span class="font-bold text-slate-900 block mb-1">GitHub Skills</span>
           <p class="text-slate-500 text-[11px]">Executable agent runbooks and task specs.</p>
         </div>
-        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs">
           <span class="font-bold text-slate-900 block mb-1">Claude Runbooks</span>
           <p class="text-slate-500 text-[11px]">Tested MCP servers and Claude Code CLI workflows.</p>
         </div>
-        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs">
           <span class="font-bold text-slate-900 block mb-1">Antigravity Skills</span>
           <p class="text-slate-500 text-[11px]">Progressive disclosure recipes & reactive sidecars.</p>
         </div>
-        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 shadow-2xs">
           <span class="font-bold text-slate-900 block mb-1">100% Free AI Stacks</span>
           <p class="text-slate-500 text-[11px]">Local Ollama, vLLM, and zero-retention endpoints.</p>
         </div>
@@ -51,29 +50,20 @@ const filteredArticles = allArticles
     </div>
   </div>
 
-  <!-- Feed Section -->
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-    <div class="flex items-center justify-between pb-3 mb-6 border-b border-slate-200">
-      <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-        <span>⚡</span>
-        <span>Curated Skills & Repository Breakdowns</span>
-      </h2>
-      <span class="text-xs text-slate-500 font-medium">{filteredArticles.length} Verified Guides</span>
-    </div>
-
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
     {filteredArticles.length === 0 ? (
       <div class="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">
         <p class="text-sm">No skill guides published yet.</p>
       </div>
     ) : (
-      <div class="space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
         {filteredArticles.map((article) => (
           <ArticleCard article={article} />
         ))}
       </div>
     )}
 
-    <div class="mt-12">
+    <div class="mt-16">
       <NewsletterSubscribe headline="Get New Agent Skills & Open Repos Every Week" />
     </div>
   </div>

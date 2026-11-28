@@ -56,8 +56,9 @@ Target: **3 to 5 curated articles per daily run**.
 - Extract 3–5 quantifiable takeaways (VRAM, latency, pricing, license).
 - Formulate reproducible code snippets, Ollama commands, or repo links.
 
-### Step 3: Write Article Files (Strict MDX Schema)
-Write each article to `src/content/news/<slug>.mdx`:
+### Step 3: Write Article Files & Download Local Images
+1. Download a custom, topic-tailored non-generic image to `public/images/news/<slug>.jpg` using `python scripts/fetch-article-image.py <URL> public/images/news/<slug>.jpg`.
+2. Write each article to `src/content/news/<slug>.mdx` referencing `image: { url: "/images/news/<slug>.jpg", alt: "..." }`:
 
 ```yaml
 ---
