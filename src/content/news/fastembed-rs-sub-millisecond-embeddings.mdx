@@ -1,0 +1,33 @@
+---
+title: "FastEmbed Rust Delivers Sub-Millisecond CPU Embeddings"
+published_at: 2026-09-18T11:20:00Z
+updated_at: 2026-09-18T11:20:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Qdrant FastEmbed Changelog"
+  url: "https://github.com/qdrant/fastembed-rs"
+  credit_prefix: "Via"
+
+what_actually_changed: "Rust-based ONNX embeddings now execute in under 0.8ms per passage on standard x86 and ARM CPUs without requiring PyTorch or CUDA runtimes."
+
+key_takeaways:
+  - "Binary size is under 25MB without heavyweight Python dependencies."
+  - "Supports BAAI/bge-small and multilingual nomic-embed models out of the box."
+  - "Ideal for embedding search in edge devices, desktop apps, and serverless lambdas."
+
+artifacts:
+  - label: "Cargo Dependency"
+    type: "snippet"
+    code: "fastembed = \"3.2\""
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Qdrant has stabilized the Rust implementation of FastEmbed. Via [Qdrant FastEmbed Changelog](https://github.com/qdrant/fastembed-rs), developers can embed text passages locally on commodity CPUs with sub-millisecond latencies.
+
+By stripping out PyTorch in favor of the ONNX Runtime with quantized INT8 weights, microservices can run real-time semantic search pipelines without spinning up expensive GPU instances.

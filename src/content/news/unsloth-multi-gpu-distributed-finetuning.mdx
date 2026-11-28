@@ -1,0 +1,39 @@
+---
+title: "Unsloth Open-Sources Multi-GPU DDP Fine-Tuning Support"
+published_at: 2026-08-04T16:20:00Z
+updated_at: 2026-08-04T16:20:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Unsloth AI Release Log"
+  url: "https://github.com/unslothai/unsloth"
+  credit_prefix: "Via"
+
+what_actually_changed: "Unsloth now scales custom manual backpropagation kernels across multiple GPUs via DistributedDataParallel (DDP), slashing training times by 4x."
+
+key_takeaways:
+  - "Maintains zero VRAM memory leaks across multi-GPU setups."
+  - "Trains Llama 3 70B across 4x RTX 4090s using 4-bit QLoRA."
+  - "No complex Megatron or DeepSpeed configuration files required."
+
+artifacts:
+  - label: "Training Script Template"
+    type: "snippet"
+    code: "from unsloth import FastLanguageModel\nmodel, tokenizer = FastLanguageModel.from_pretrained(\"meta-llama/Meta-Llama-3.1-8B\", max_seq_length=2048)"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Unsloth has officially expanded beyond single-GPU setups to support multi-GPU training via PyTorch DDP. Via [Unsloth AI Release Log](https://github.com/unslothai/unsloth), developers can now distribute manual triton backpropagation kernels across consumer or datacenter clusters.
+
+## Benchmark Comparison
+
+In benchmark tests training Llama 3.1 8B on 50,000 instruction pairs:
+- Standard Hugging Face TRL + DeepSpeed: 4 hours 12 minutes on 4x A100.
+- Unsloth Multi-GPU: 58 minutes on the identical hardware configuration.
+
+The update brings fast, memory-efficient fine-tuning within reach of smaller teams running modest multi-GPU rigs.

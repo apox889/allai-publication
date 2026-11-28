@@ -1,0 +1,37 @@
+---
+title: "Ollama Adds Native Pydantic & JSON Schema Validation"
+published_at: 2026-07-16T14:30:00Z
+updated_at: 2026-07-16T14:30:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Ollama Release v0.3.0 Notes"
+  url: "https://github.com/ollama/ollama/releases"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "You can now pass strict JSON Schemas directly to Ollama API requests, guaranteeing 100% deterministic JSON structure without post-processing regex loops."
+
+key_takeaways:
+  - "Constrained grammar decoding is enforced directly at the llama.cpp token sampler layer."
+  - "Eliminates JSON parsing errors and broken bracket hallucinations."
+  - "Compatible with Python Pydantic models via standard OpenAPI schema exports."
+
+artifacts:
+  - label: "Curl Schema Request"
+    type: "command"
+    code: "curl http://localhost:11434/api/generate -d '{\"model\": \"llama3.1\", \"prompt\": \"Extract user info\", \"format\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"age\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"age\"]}}'"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Ollama has released version 0.3.0, introducing strict grammar-constrained JSON schema outputs. Original reporting by [Ollama Release v0.3.0 Notes](https://github.com/ollama/ollama/releases). This brings frontier-grade structured output guarantees to completely offline, local LLM execution.
+
+## Grammar-Level Constrained Sampling
+
+Rather than prompting the model to "please return valid JSON" and retrying on syntax errors, Ollama now masks invalid tokens dynamically during the decoding step. If the schema specifies an integer, only numeric tokens are permitted next in the sampling distribution.
+
+This eliminates format repair wrappers like Instructor or Guardrails for basic schema compliance, cutting pipeline latency and token waste significantly.

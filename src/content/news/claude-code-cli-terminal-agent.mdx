@@ -1,0 +1,43 @@
+---
+title: "Anthropic Unveils Claude Code CLI for Terminal-Native Agentic Coding"
+published_at: 2026-08-10T17:00:00Z
+updated_at: 2026-08-10T17:00:00Z
+author_slug: "editorial-team"
+category: "claude"
+
+original_reporting:
+  outlet_name: "Anthropic Engineering Blog"
+  url: "https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Anthropic has introduced Claude Code, a dedicated terminal CLI agent that indexes local git repos, executes shell commands, edits multiple files simultaneously, and runs test suites."
+
+key_takeaways:
+  - "Integrates directly with local git status, grep, and ripgrep for ultra-fast context retrieval."
+  - "Granular permission gates require approval before executing potentially destructive terminal commands."
+  - "Supports full project refactoring loops without leaving the terminal."
+
+artifacts:
+  - label: "Install Command"
+    type: "command"
+    code: "npm install -g @anthropic-ai/claude-code"
+  - label: "Run Command"
+    type: "command"
+    code: "claude"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Anthropic has launched Claude Code, an official command-line interface bringing agentic coding directly into the developer terminal. Original reporting by [Anthropic Engineering Blog](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview).
+
+## Terminal-Native Agent Loop
+
+Unlike IDE extensions that rely on chat windows, Claude Code operates as an autonomous agent in your terminal:
+1. It reads your codebase hierarchy and git status.
+2. Formulates edits across non-adjacent files.
+3. Automatically runs your test suite (`npm test` or `pytest`) and self-repairs errors until all tests pass.
+
+Strict permission boundaries ensure commands like `rm` or `git push` cannot run without explicit confirmation.

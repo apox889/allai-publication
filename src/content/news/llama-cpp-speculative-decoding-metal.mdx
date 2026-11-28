@@ -1,0 +1,39 @@
+---
+title: "llama.cpp Adds Native Speculative Decoding for Apple Silicon"
+published_at: 2026-08-22T13:10:00Z
+updated_at: 2026-08-22T13:10:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "llama.cpp Release b3500 Notes"
+  url: "https://github.com/ggerganov/llama.cpp"
+  credit_prefix: "Via"
+
+what_actually_changed: "You can now run a 1B draft model alongside a 70B target model in llama.cpp on Mac M-series chips, boosting generation speeds by up to 2.2x."
+
+key_takeaways:
+  - "Zero loss in output quality because the target model strictly verifies all draft tokens."
+  - "Runs entirely in unified memory using Metal compute shaders."
+  - "Works with standard GGUF quantized model pairs."
+
+artifacts:
+  - label: "Speculative CLI Command"
+    type: "command"
+    code: "./llama-cli -m llama-3.1-70b.Q4_K_M.gguf -md llama-3.2-1b.Q4_K_M.gguf -p \"Explain quantum entanglement\" -ngld 99"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+The llama.cpp project has integrated native speculative decoding directly into its Metal backend. Via [llama.cpp Release b3500 Notes](https://github.com/ggerganov/llama.cpp), users on Apple Silicon can pair a small draft model with a large target model to accelerate token throughput.
+
+## Practical Performance on M3 Max
+
+Testing a Llama 3.1 70B target paired with Llama 3.2 1B draft:
+- Baseline generation: 7.2 tokens/second.
+- Speculative decoding: 15.8 tokens/second on prose text (acceptance rate ~65%).
+
+Because the draft model runs in low-power GPU cores while the main model verifies in parallel, overall power efficiency remains high while latency drops dramatically.

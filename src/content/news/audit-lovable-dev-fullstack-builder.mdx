@@ -1,0 +1,34 @@
+---
+title: "Reality Check: Lovable.dev — Beautiful UI, Hidden Lock-in Traps"
+published_at: 2026-11-10T15:30:00Z
+updated_at: 2026-11-10T15:30:00Z
+author_slug: "editorial-team"
+category: "viral-audit"
+
+original_reporting:
+  outlet_name: "Lovable.dev Platform Specs"
+  url: "https://lovable.dev"
+  credit_prefix: "Tested by"
+
+what_actually_changed: "Lovable.dev offers rapid prototyping with Supabase backends, but exporting code reveals proprietary scaffolding that requires manual cleanup to self-host."
+
+key_takeaways:
+  - "The Viral Claim: \"Build full-stack production React apps with auth in 5 minutes!\""
+  - "The Reality: Excellent for initial Figma-to-code prototypes; struggles on complex backend business logic."
+  - "The Lock-in Trap: Deeply bound to their cloud hosting and Supabase tiering structure."
+  - "The Open Alternative: v0.dev component exports combined with a clean Next.js boilerplate."
+
+artifacts:
+  - label: "Open Next.js Supabase Starter"
+    type: "command"
+    code: "npx create-next-app -e with-supabase"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Lovable.dev has emerged as a favorite among non-technical founders on Twitter and YouTube. Tested by [Lovable.dev Platform Specs](https://lovable.dev), we investigated what happens when projects outgrow basic CRUD screens.
+
+While the onboarding flow is exceptionally smooth, complex state management and custom database triggers quickly push users into subscription tiers costing $40/month. Exporting the project to standard GitHub repositories often leaves behind tight dependencies on their internal scaffolding.

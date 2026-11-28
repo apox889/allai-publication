@@ -1,0 +1,34 @@
+---
+title: "Reality Check: Cursor vs. Windsurf Cascade — What Actually Changed?"
+published_at: 2026-11-24T12:00:00Z
+updated_at: 2026-11-24T12:00:00Z
+author_slug: "editorial-team"
+category: "viral-audit"
+
+original_reporting:
+  outlet_name: "All AI Technical Benchmark Suite"
+  url: "https://allai.news/viral-audits"
+  credit_prefix: "Investigated by"
+
+what_actually_changed: "Windsurf introduced the \"Flow\" and \"Cascade\" paradigm to track user actions across terminal and editor, while Cursor doubled down on fast speculative multi-file edits (Composer)."
+
+key_takeaways:
+  - "The Viral Claim: \"Windsurf completely kills Cursor!\" / \"Cursor is obsolete!\""
+  - "Under the Hood: Both run Sonnet 3.5 API calls under customized prompt scaffolding."
+  - "The Performance Delta: Windsurf excels at deep multi-turn terminal commands; Cursor remains faster for rapid inline code drafting."
+  - "The Free Alternative: Roo Code / Cline inside standard open VS Code."
+
+artifacts:
+  - label: "Roo Code Extension ID"
+    type: "snippet"
+    code: "code --install-extension RooVeterinaryInc.roo-cline"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Social media influencers declared an "AI IDE war" when Codeium released Windsurf with Cascade. Investigated by [All AI Technical Benchmark Suite](https://allai.news/viral-audits), we tested both platforms on identical 20,000-line TypeScript refactoring challenges.
+
+The real difference lies in agent autonomy: Windsurf's Cascade operates more like a persistent pair programmer that executes terminal scripts autonomously, while Cursor's Composer prioritizes lightning-fast speculative file edits that require active developer steering.

@@ -1,0 +1,31 @@
+---
+title: "Aphrodite Engine Optimizes Layer-Wise MoE Offloading"
+published_at: 2026-07-12T11:00:00Z
+updated_at: 2026-07-12T11:00:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Aphrodite Engine GitHub"
+  url: "https://github.com/PygmalionAI/aphrodite-engine"
+  credit_prefix: "Via"
+
+what_actually_changed: "Aphrodite Engine implemented custom CUDA kernels to offload inactive Mixture-of-Experts layers to system RAM with minimal PCIe bus latency."
+
+key_takeaways:
+  - "Allows running Mixtral 8x7B on a single 16GB GPU at 18 tokens/sec."
+  - "Dynamic pre-fetching anticipates active expert routing based on prior layer logits."
+  - "Full OpenAI-compatible API server included out of the box."
+
+artifacts:
+  - label: "Aphrodite Launch Command"
+    type: "command"
+    code: "aphrodite run mixtral-8x7b-instruct --moe-offload-device cpu"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+The Aphrodite Engine team has stabilized dynamic layer-wise MoE offloading. Via [Aphrodite Engine GitHub](https://github.com/PygmalionAI/aphrodite-engine), self-hosters with single consumer GPUs can execute large Mixture-of-Experts architectures previously reserved for multi-GPU setups.

@@ -1,0 +1,38 @@
+---
+title: "IBM Releases Docling for Multimodal PDF and Table Parsing"
+published_at: 2026-09-02T15:00:00Z
+updated_at: 2026-09-02T15:00:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "IBM Research Open Source Announcement"
+  url: "https://github.com/DS4SD/docling"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "IBM has open-sourced Docling under the MIT license, providing an offline deep learning parser that converts complex multi-column academic PDFs and scanned tables into clean Markdown."
+
+key_takeaways:
+  - "Preserves hierarchical headings, footnotes, and multi-row merged tables."
+  - "Runs locally on CPU or GPU without sending private documents to third-party OCR APIs."
+  - "Native export to LangChain, LlamaIndex, and pure Markdown/JSON."
+
+artifacts:
+  - label: "Install Command"
+    type: "command"
+    code: "pip install docling"
+  - label: "CLI Usage"
+    type: "command"
+    code: "docling my_complex_paper.pdf --output output.md"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+IBM Research has published Docling, an MIT-licensed document parser specifically designed to fix RAG ingestion failures. Original reporting by [IBM Research Open Source Announcement](https://github.com/DS4SD/docling).
+
+## Overcoming Traditional OCR Pitfalls
+
+Standard OCR and pdfplumber libraries frequently interleave two-column text into gibberish sentences. Docling pairs a specialized layout detection vision transformer with table-structure recognition, producing semantically accurate Markdown that drastically improves retrieval quality for local RAG pipelines.

@@ -1,0 +1,31 @@
+---
+title: "KTransformers Runs DeepSeek-V2 236B on 16GB VRAM + System RAM"
+published_at: 2026-09-08T09:40:00Z
+updated_at: 2026-09-08T09:40:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "KVache Team KTransformers Repo"
+  url: "https://github.com/kvache-ai/ktransformers"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "KTransformers combines CPU AMX matrix instructions with GPU offloading to run massive 236B models locally at up to 14 tokens per second on consumer hardware."
+
+key_takeaways:
+  - "Uses 2-bit quantization for non-critical MoE MLP experts stored in system DDR5 RAM."
+  - "Keeps high-frequency attention layers in GPU VRAM."
+  - "Drastically lowers the hardware barrier for studying 200B+ open models."
+
+artifacts:
+  - label: "KTransformers GitHub"
+    type: "link"
+    url: "https://github.com/kvache-ai/ktransformers"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+The KTransformers open-source project has demonstrated local execution of DeepSeek-V2 (236B parameters) on a desktop PC equipped with an RTX 4080 (16GB) and 96GB of DDR5 RAM. Original reporting by [KVache Team KTransformers Repo](https://github.com/kvache-ai/ktransformers).

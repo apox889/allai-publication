@@ -1,0 +1,35 @@
+---
+title: "Anthropic Activates 80% Cost Reduction via Prompt Caching"
+published_at: 2026-09-28T16:15:00Z
+updated_at: 2026-09-28T16:15:00Z
+author_slug: "editorial-team"
+category: "claude"
+
+original_reporting:
+  outlet_name: "Anthropic API Pricing Announcement"
+  url: "https://anthropic.com/news/prompt-caching"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Prompt caching is now enabled across all Claude 3.5 Sonnet endpoints, cutting the cost of repeated input tokens from $3.00/MTok to $0.30/MTok while reducing latency by up to 85%."
+
+key_takeaways:
+  - "Cached tokens expire after 5 minutes of inactivity and auto-refresh on subsequent calls."
+  - "Allows passing massive multi-megabyte codebase snapshots or book chapters without financial penalty."
+  - "Applies transparently via a single cache_control parameter in API payloads."
+
+artifacts:
+  - label: "Python Cache Payload"
+    type: "snippet"
+    code: "messages = [{\n  \"role\": \"user\",\n  \"content\": [\n    {\"type\": \"text\", \"text\": large_codebase, \"cache_control\": {\"type\": \"ephemeral\"}},\n    {\"type\": \"text\", \"text\": \"Find memory leak in parser\"}\n  ]\n}]"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Anthropic has slashed input token costs for conversational and coding workflows with Prompt Caching. Original reporting by [Anthropic API Pricing Announcement](https://anthropic.com/news/prompt-caching).
+
+## Practical Economic Impact
+
+For agentic coding tools that inject hundreds of codebase files on every conversational turn, API costs previously accumulated rapidly. With prompt caching active, the static codebase context is stored in memory at the model tier, reducing turn latency from 12 seconds to 1.8 seconds while decreasing input token invoices by over 75%.

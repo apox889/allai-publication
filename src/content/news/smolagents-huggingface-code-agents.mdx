@@ -1,0 +1,43 @@
+---
+title: "Hugging Face Releases smolagents: Minimalist Code-First Agent Library"
+published_at: 2026-08-14T10:45:00Z
+updated_at: 2026-08-14T10:45:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Hugging Face Blog Announcement"
+  url: "https://huggingface.co/blog/smolagents"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Hugging Face has published smolagents, a lean agentic framework that writes and executes raw Python code blocks instead of fragile JSON tool call structures."
+
+key_takeaways:
+  - "Entire core codebase is under 1,000 lines of readable Python."
+  - "Code-as-action approach reduces prompt token overhead by 30% compared to ReAct JSON."
+  - "Runs locally in secure Python sandboxes without external cloud dependencies."
+
+artifacts:
+  - label: "Install Command"
+    type: "command"
+    code: "pip install smolagents"
+  - label: "Quickstart Code"
+    type: "snippet"
+    code: "from smolagents import CodeAgent, HfApiModel\nagent = CodeAgent(tools=[], model=HfApiModel())\nagent.run(\"Calculate compound interest over 30 years\")"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Hugging Face has introduced smolagents, an unbloated alternative to LangChain and AutoGen. Original reporting by [Hugging Face Blog Announcement](https://huggingface.co/blog/smolagents). The library replaces verbose multi-step JSON tool calling schemas with executable Python code actions.
+
+## Why Code-First Beats JSON
+
+When agents use JSON for tool calling, complex loops and arithmetic require multiple roundtrips to the LLM. With smolagents, the model simply writes:
+```python
+for result in search("latest papers"):
+    process(result)
+```
+This single-roundtrip execution saves substantial context window space and prevents common JSON schema syntax failures.

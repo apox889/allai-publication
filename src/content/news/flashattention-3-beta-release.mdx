@@ -1,0 +1,42 @@
+---
+title: "Tri Dao Releases FlashAttention-3 with FP8 Hardware Acceleration"
+published_at: 2026-07-25T11:00:00Z
+updated_at: 2026-07-25T11:00:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Colfax Research Technical Paper"
+  url: "https://github.com/Dao-AILab/flash-attention"
+  credit_prefix: "Via"
+
+what_actually_changed: "FlashAttention-3 leverages NVIDIA Hopper Tensor Memory Accelerators (TMA) and FP8 GEMMs to deliver up to 2x speedups over FlashAttention-2."
+
+key_takeaways:
+  - "Achieves up to 75% theoretical FLOP utilization on NVIDIA H100 GPUs."
+  - "Asynchronous data movement prevents tensor core starvation during long-context attention."
+  - "Drop-in replacement for standard PyTorch scaled dot-product attention modules."
+
+artifacts:
+  - label: "Install Command"
+    type: "command"
+    code: "pip install flashattn-hopper-beta"
+  - label: "FlashAttention Repo"
+    type: "link"
+    url: "https://github.com/Dao-AILab/flash-attention"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Tri Dao and Colfax Research have released the open-source beta of FlashAttention-3. Via [Colfax Research Technical Paper](https://github.com/Dao-AILab/flash-attention), the implementation demonstrates how low-level architectural primitives on NVIDIA Hopper GPUs can be exploited for massive latency gains.
+
+## Where the Speedup Comes From
+
+FlashAttention-3 exploits two key architectural features of the H100 GPU:
+1. **Tensor Memory Accelerator (TMA)**: Handles asynchronous global memory to shared memory copies without tying up SM threads.
+2. **Ping-Pong Scheduling**: Overlaps GEMM operations with softmax calculation loops.
+
+On sequences longer than 16k tokens, inference throughput increases by 1.7x to 2.1x compared to FlashAttention-2, setting a new bar for long-context inference stacks.

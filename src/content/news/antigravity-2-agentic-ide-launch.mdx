@@ -1,0 +1,39 @@
+---
+title: "Google DeepMind Releases Antigravity 2.0 with Progressive Disclosure"
+published_at: 2026-08-28T08:00:00Z
+updated_at: 2026-08-28T08:00:00Z
+author_slug: "editorial-team"
+category: "antigravity"
+
+original_reporting:
+  outlet_name: "Google DeepMind Research Release"
+  url: "https://deepmind.google/technologies/gemini/"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Antigravity 2.0 re-architects developer workflows around progressive disclosure skills, background sidecars, and native multi-agent swarms without context window bloat."
+
+key_takeaways:
+  - "Skills are loaded dynamically on-demand, preventing context degradation from hundreds of unused instructions."
+  - "Background sidecars run scheduled or event-driven tasks independently from the active chat turn."
+  - "Native integration with Gemini 2.0 multimodal reasoning and tool calling APIs."
+
+artifacts:
+  - label: "AGY CLI Status Check"
+    type: "command"
+    code: "agy status"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Google DeepMind has unveiled Antigravity 2.0, its flagship agentic development platform. Original reporting by [Google DeepMind Research Release](https://deepmind.google/technologies/gemini/).
+
+## Progressive Disclosure Architecture
+
+Earlier agent platforms suffered from "instruction bloat": injecting dozens of static guidelines into every prompt degraded model reasoning and consumed valuable context tokens.
+
+Antigravity 2.0 resolves this through Progressive Disclosure:
+- Only skill names and trigger descriptions are indexed initially.
+- The full operational runbook is only loaded into active context when triggered by user request or task intent.

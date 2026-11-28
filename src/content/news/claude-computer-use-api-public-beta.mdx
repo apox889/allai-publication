@@ -1,0 +1,31 @@
+---
+title: "Anthropic Launches Computer Use API for Desktop UI Automation"
+published_at: 2026-10-22T17:30:00Z
+updated_at: 2026-10-22T17:30:00Z
+author_slug: "editorial-team"
+category: "claude"
+
+original_reporting:
+  outlet_name: "Anthropic Research Publication"
+  url: "https://www.anthropic.com/news/3-5-models-and-computer-use"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Claude 3.5 Sonnet can now interpret desktop screenshots, calculate pixel coordinates, move mice, click buttons, and type text to operate standard desktop applications."
+
+key_takeaways:
+  - "Trained specifically on screen perception and cursor navigation tasks."
+  - "Includes safety guardrails against automated CAPTCHA solving and account takeover vectors."
+  - "Reference container deployment shipped via Docker with X11 virtual display support."
+
+artifacts:
+  - label: "Reference Docker Container"
+    type: "command"
+    code: "docker run -e ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY -p 8080:8080 ghcr.io/anthropics/anthropic-quickstarts:computer-use-demo"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Anthropic has made its Computer Use API available in public beta. Original reporting by [Anthropic Research Publication](https://www.anthropic.com/news/3-5-models-and-computer-use). The capability enables Claude to interact directly with desktop software rather than relying solely on REST APIs.

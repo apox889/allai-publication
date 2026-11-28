@@ -1,0 +1,31 @@
+---
+title: "Whisper.cpp Stabilizes 150ms Streaming Voice Activity Detection"
+published_at: 2026-08-18T14:15:00Z
+updated_at: 2026-08-18T14:15:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "Whisper.cpp v1.7.0 Release"
+  url: "https://github.com/ggerganov/whisper.cpp"
+  credit_prefix: "Via"
+
+what_actually_changed: "Whisper.cpp integrated WebRTC-derived VAD with token chunking, enabling real-time local speech-to-text with end-to-end latency under 150 milliseconds on M-series chips and modern CPUs."
+
+key_takeaways:
+  - "Eliminates the awkward 2-second sentence buffer delays of classic Whisper."
+  - "Uses under 300MB of RAM with the tiny.en or base.en quantized models."
+  - "Supports real-time microphone capture on Linux, macOS, and Windows."
+
+artifacts:
+  - label: "Real-time Stream Command"
+    type: "command"
+    code: "./whisper-stream -m models/ggml-base.en.bin --step 500 --length 3000 -v"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Whisper.cpp has merged streaming voice activity detection directly into its core CLI tool. Via [Whisper.cpp v1.7.0 Release](https://github.com/ggerganov/whisper.cpp), developers building local voice assistants can achieve interactive, conversational STT latencies on everyday hardware.

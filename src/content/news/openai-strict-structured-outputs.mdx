@@ -1,0 +1,33 @@
+---
+title: "OpenAI Guarantees 100% Deterministic JSON Schema Compliance"
+published_at: 2026-08-08T14:00:00Z
+updated_at: 2026-08-08T14:00:00Z
+author_slug: "editorial-team"
+category: "codex"
+
+original_reporting:
+  outlet_name: "OpenAI Developer Documentation"
+  url: "https://platform.openai.com/docs/guides/structured-outputs"
+  credit_prefix: "Via"
+
+what_actually_changed: "The OpenAI API now supports strict: true in response_format, guaranteeing 100% compliance with Pydantic and JSON schemas without parsing retries."
+
+key_takeaways:
+  - "Uses context-free grammar masking at the token prediction layer."
+  - "Zero model hallucinations of invalid keys, missing commas, or truncated objects."
+  - "Supported across GPT-4o, GPT-4o-mini, and all subsequent reasoning models."
+
+artifacts:
+  - label: "Strict Schema Example"
+    type: "snippet"
+    code: "from pydantic import BaseModel\nclass Step(BaseModel):\n    explanation: str\n    output: str\nclass MathSolution(BaseModel):\n    steps: list[Step]\n    final_answer: str\n\ncompletion = client.beta.chat.completions.parse(\n    model=\"gpt-4o-2024-08-06\",\n    messages=[{\"role\": \"user\", \"content\": \"Solve 8x + 7 = -23\"}],\n    response_format=MathSolution,\n)"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+OpenAI has enabled Strict Structured Outputs on its developer platform. Via [OpenAI Developer Documentation](https://platform.openai.com/docs/guides/structured-outputs), developers can guarantee that model responses conform exactly to supplied JSON schemas.
+
+By pre-processing the schema into a deterministic finite-state grammar, tokens that would cause syntax or type violations are mathematically eliminated from the logits vector before sampling.

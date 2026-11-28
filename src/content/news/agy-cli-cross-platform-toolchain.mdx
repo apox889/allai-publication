@@ -1,0 +1,31 @@
+---
+title: "Antigravity Ships Headless agy CLI for CI/CD Agentic Test Repair"
+published_at: 2026-11-12T14:30:00Z
+updated_at: 2026-11-12T14:30:00Z
+author_slug: "editorial-team"
+category: "antigravity"
+
+original_reporting:
+  outlet_name: "Google Antigravity Toolchain Docs"
+  url: "https://deepmind.google/technologies/gemini/"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "The agy CLI allows running Antigravity skills and workflows in headless terminal environments, enabling automated triage of failing pull requests directly inside GitHub Actions."
+
+key_takeaways:
+  - "Executes deterministic agent skills in headless CI/CD pipelines."
+  - "Inspects compiler logs, reproduces test failures, and submits patch PRs."
+  - "Runs with strict token budgeting and sandbox isolation."
+
+artifacts:
+  - label: "CI Execution Snippet"
+    type: "command"
+    code: "agy run --skill test-repair --cwd . --auto-patch"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Google DeepMind has introduced the `agy` CLI for headless automation. Original reporting by [Google Antigravity Toolchain Docs](https://deepmind.google/technologies/gemini/). Teams can now embed autonomous bug-fixing agents directly into their CI/CD verification stages.

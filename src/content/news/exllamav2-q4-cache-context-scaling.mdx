@@ -1,0 +1,31 @@
+---
+title: "ExLlamaV2 Integrates 4-Bit KV Cache for 128k Context on 24GB GPUs"
+published_at: 2026-10-10T16:20:00Z
+updated_at: 2026-10-10T16:20:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "turboderp ExLlamaV2 Release Notes"
+  url: "https://github.com/turboderp/exllamav2"
+  credit_prefix: "Via"
+
+what_actually_changed: "ExLlamaV2 added native Q4 KV cache quantization with calibrated scaling vectors, allowing 128,000 token context windows for 8B models without exceeding 16GB VRAM."
+
+key_takeaways:
+  - "Recovers 99.4% perplexity accuracy compared to FP16 KV caching."
+  - "Maintains ultra-fast single-batch decoding speeds (>80 tokens/sec)."
+  - "Supported directly in TabbyAPI and text-generation-webui."
+
+artifacts:
+  - label: "Launch Flag"
+    type: "command"
+    code: "python test_inference.py -m model/ -q4_cache -max_seq 131072"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Turboderp has updated ExLlamaV2 with 4-bit KV caching. Via [turboderp ExLlamaV2 Release Notes](https://github.com/turboderp/exllamav2), memory consumption for long-context evaluations scales linearly at a fraction of traditional FP16 requirements.

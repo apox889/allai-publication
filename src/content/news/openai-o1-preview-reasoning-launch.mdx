@@ -1,0 +1,35 @@
+---
+title: "OpenAI Releases o1-preview with Reinforcement Learning Chain-of-Thought"
+published_at: 2026-09-14T18:00:00Z
+updated_at: 2026-09-14T18:00:00Z
+author_slug: "editorial-team"
+category: "codex"
+
+original_reporting:
+  outlet_name: "OpenAI Research Announcement"
+  url: "https://openai.com/index/introducing-openai-o1-preview/"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "OpenAI debuted the o1 series, trained via large-scale reinforcement learning to produce private thinking chains that self-correct logic errors before outputting answers."
+
+key_takeaways:
+  - "Scored 83% on International Mathematical Olympiad (IMO) qualifying exams."
+  - "Significant leap in competitive programming (Codeforces 89th percentile)."
+  - "Thinking tokens are billed as input tokens and hidden from direct user display for safety alignment."
+
+artifacts:
+  - label: "OpenAI SDK Call"
+    type: "snippet"
+    code: "from openai import OpenAI\nclient = OpenAI()\nresponse = client.chat.completions.create(\n    model=\"o1-preview\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a formal proof of Cantor's diagonal theorem\"}]\n)"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+OpenAI has officially launched o1-preview and o1-mini. Original reporting by [OpenAI Research Announcement](https://openai.com/index/introducing-openai-o1-preview/). The models introduce inference-time compute scaling through reinforcement learning.
+
+## Changing the Scaling Paradigm
+
+Historically, AI capabilities scaled primarily by adding parameters and pre-training tokens. The o1 architecture demonstrates that spending computational power *during inference* to evaluate multiple hypotheses and backtrack from dead ends yields dramatically superior outcomes in competitive coding, formal mathematics, and security audits.

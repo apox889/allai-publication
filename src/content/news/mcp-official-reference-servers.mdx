@@ -1,0 +1,31 @@
+---
+title: "Anthropic Ships Official MCP Reference Servers for GitHub, Postgres, and SQLite"
+published_at: 2026-11-05T12:00:00Z
+updated_at: 2026-11-05T12:00:00Z
+author_slug: "editorial-team"
+category: "claude"
+
+original_reporting:
+  outlet_name: "Model Context Protocol GitHub"
+  url: "https://github.com/modelcontextprotocol/servers"
+  credit_prefix: "Via"
+
+what_actually_changed: "Anthropic published audited, production-ready Model Context Protocol servers for databases and VCS tools, providing zero-friction integration for developer agents."
+
+key_takeaways:
+  - "PostgreSQL server includes parameterized SQL execution and schema inspection."
+  - "GitHub server supports PR reviews, issue search, and commit history queries."
+  - "STDIO architecture eliminates network security exposure."
+
+artifacts:
+  - label: "Postgres MCP Config"
+    type: "snippet"
+    code: "{\n  \"mcpServers\": {\n    \"postgres\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-postgres\", \"postgresql://user:pass@localhost/db\"]\n    }\n  }\n}"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+The Model Context Protocol organization has published a verified suite of reference servers. Via [Model Context Protocol GitHub](https://github.com/modelcontextprotocol/servers), developers can connect their local databases and repos to any MCP-compliant agent in seconds.

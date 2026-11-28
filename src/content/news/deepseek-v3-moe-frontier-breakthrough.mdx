@@ -1,0 +1,40 @@
+---
+title: "DeepSeek Releases V3 (671B MoE) Trained for Under $6M"
+published_at: 2026-11-20T10:00:00Z
+updated_at: 2026-11-20T10:00:00Z
+author_slug: "editorial-team"
+category: "deep-dive"
+
+original_reporting:
+  outlet_name: "DeepSeek Technical Report"
+  url: "https://github.com/deepseek-ai/DeepSeek-V3"
+  credit_prefix: "Via"
+
+what_actually_changed: "DeepSeek trained a 671B Mixture-of-Experts model that matches leading closed frontier models using only 2.788 million H800 GPU hours ($5.58M total training compute)."
+
+key_takeaways:
+  - "Activates 37B parameters per token across 256 fine-grained routing experts."
+  - "Introduces Multi-Head Latent Attention (MLA) to reduce KV cache size by 93%."
+  - "DualPipe overlapping algorithm achieves near 100% compute/communication pipeline parallelism."
+
+artifacts:
+  - label: "DeepSeek-V3 GitHub Repo"
+    type: "link"
+    url: "https://github.com/deepseek-ai/DeepSeek-V3"
+  - label: "Hugging Face Model Card"
+    type: "link"
+    url: "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+DeepSeek has published the architecture and weights for DeepSeek-V3, a 671B parameter Mixture-of-Experts (MoE) foundation model. Via [DeepSeek Technical Report](https://github.com/deepseek-ai/DeepSeek-V3), the release proves that architectural efficiency can match frontier performance at a fraction of Silicon Valley capital expenditure.
+
+## Architectural Innovations
+
+1. **Multi-Head Latent Attention (MLA)**: Compresses KV vectors into low-dimensional latent spaces, allowing massive batch serving with minimal memory footprint.
+2. **Auxiliary-Loss-Free Load Balancing**: Dynamically routes tokens across experts without penalizing loss functions.
+3. **FP8 Mixed Precision**: Training was conducted entirely in FP8 precision using custom tiled GEMM kernels.

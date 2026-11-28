@@ -1,0 +1,40 @@
+---
+title: "vLLM Merges Chunked Prefill with Native FP8 KV Cache"
+published_at: 2026-07-08T09:15:00Z
+updated_at: 2026-07-08T09:15:00Z
+author_slug: "editorial-team"
+category: "quiet-releases"
+
+original_reporting:
+  outlet_name: "vLLM GitHub Pull Request #6821"
+  url: "https://github.com/vllm-project/vllm"
+  credit_prefix: "Via"
+
+what_actually_changed: "Serving engines can now interleave prompt prefill and token generation simultaneously with 8-bit KV caching, doubling serving throughput on high-concurrency workloads without accuracy degradation."
+
+key_takeaways:
+  - "Reduces Time-to-First-Token (TTFT) by up to 60% during heavy concurrent batching."
+  - "FP8 KV cache cuts memory footprint in half compared to standard FP16."
+  - "Supports Hopper and Ada Lovelace architectures out of the box."
+
+artifacts:
+  - label: "vLLM Launch Command"
+    type: "command"
+    code: "vllm serve meta-llama/Meta-Llama-3.1-8B-Instruct --kv-cache-dtype fp8 --enable-chunked-prefill"
+  - label: "vLLM Repository"
+    type: "link"
+    url: "https://github.com/vllm-project/vllm"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+The vLLM project has quietly merged support for Chunked Prefill combined with native FP8 Key-Value caching. Via [vLLM GitHub Pull Request #6821](https://github.com/vllm-project/vllm), this update addresses the long-standing "prefill bubble" problem in LLM inference servers.
+
+## Technical Details
+
+Prior to this patch, long incoming prompts would monopolize compute cores, causing ongoing token generation requests to stall. With chunked prefill enabled, prompts are sliced into fixed-size chunks (e.g., 512 tokens) and scheduled alongside decode iterations.
+
+When paired with FP8 KV caching, an 8B model that previously required 22GB of VRAM under heavy batching now operates comfortably inside 12GB VRAM without observable degradation on standard GSM8K and HumanEval benchmarks.

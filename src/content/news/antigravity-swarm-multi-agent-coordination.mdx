@@ -1,0 +1,33 @@
+---
+title: "DeepMind Implements Shared Message Boards for Antigravity Swarms"
+published_at: 2026-10-05T15:30:00Z
+updated_at: 2026-10-05T15:30:00Z
+author_slug: "editorial-team"
+category: "antigravity"
+
+original_reporting:
+  outlet_name: "Antigravity Core Engineering Docs"
+  url: "https://deepmind.google/technologies/gemini/"
+  credit_prefix: "Via"
+
+what_actually_changed: "Antigravity multi-agent swarms now communicate asynchronously via shared message boards with reactive wakeups, eliminating polling loops and token burn."
+
+key_takeaways:
+  - "Workers remain completely dormant (costing zero tokens) until mentioned on the board."
+  - "Isolated workspace branches prevent parallel code edits from colliding."
+  - "The coordinator agent supervises progress via a unified timeline overview."
+
+artifacts:
+  - label: "Swarm Status Check"
+    type: "command"
+    code: "agy swarm status"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Antigravity has shipped native Swarm coordination primitives. Via [Antigravity Core Engineering Docs](https://deepmind.google/technologies/gemini/), teams can deploy specialized worker subagents that collaborate across a shared message board.
+
+Instead of keeping multiple LLM sessions in continuous execution loops, Antigravity uses event-driven reactive wakeups: agents sleep until @mentioned with a task assignment, perform verified edits in isolated Git branches, and report back to the coordinator.

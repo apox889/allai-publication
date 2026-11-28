@@ -1,0 +1,38 @@
+---
+title: "Anthropic Open-Sources Model Context Protocol (MCP) to Standardize AI Tools"
+published_at: 2026-09-12T14:00:00Z
+updated_at: 2026-09-12T14:00:00Z
+author_slug: "editorial-team"
+category: "claude"
+
+original_reporting:
+  outlet_name: "Model Context Protocol Specification"
+  url: "https://modelcontextprotocol.io"
+  credit_prefix: "Via"
+
+what_actually_changed: "Anthropic released MCP as an open JSON-RPC standard that unifies how LLMs connect to databases, development environments, and APIs, ending fragmented custom tool integrations."
+
+key_takeaways:
+  - "Provides a universal client-server architecture over STDIO and Server-Sent Events (SSE)."
+  - "Adopted by Antigravity, Cursor, and Zed editor."
+  - "Includes open-source reference implementations for PostgreSQL, GitHub, SQLite, and Filesystems."
+
+artifacts:
+  - label: "MCP GitHub Server Setup"
+    type: "snippet"
+    code: "{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"]\n    }\n  }\n}"
+  - label: "MCP Spec Docs"
+    type: "link"
+    url: "https://modelcontextprotocol.io"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Anthropic has open-sourced the Model Context Protocol (MCP), establishing an open standard for connecting AI assistants to data repositories. Via [Model Context Protocol Specification](https://modelcontextprotocol.io), the protocol aims to do for AI tools what the Language Server Protocol (LSP) did for programming languages.
+
+## Eliminating Custom Wrappers
+
+Prior to MCP, each coding assistant implemented custom function calling abstractions for reading files or querying databases. Under MCP, a single PostgreSQL server implementation can be consumed identically by Claude Code, Google Antigravity, or local agent sidecars.

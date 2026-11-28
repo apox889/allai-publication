@@ -1,0 +1,36 @@
+---
+title: "OpenAI Open-Sources Swarm: Educational Multi-Agent Orchestration"
+published_at: 2026-10-14T11:00:00Z
+updated_at: 2026-10-14T11:00:00Z
+author_slug: "editorial-team"
+category: "codex"
+
+original_reporting:
+  outlet_name: "OpenAI Solutions Engineering GitHub"
+  url: "https://github.com/openai/swarm"
+  credit_prefix: "Via"
+
+what_actually_changed: "OpenAI released Swarm, an ergonomic framework emphasizing stateless agents, explicit routines, and lightweight handoffs without heavy abstractions."
+
+key_takeaways:
+  - "Zero background magic: agents and handoffs are defined as pure Python functions."
+  - "Client-side execution loop keeps developers in 100% control of state."
+  - "Designed to illustrate clean agent-to-agent coordination patterns."
+
+artifacts:
+  - label: "Install Command"
+    type: "command"
+    code: "pip install git+https://github.com/openai/swarm.git"
+  - label: "Swarm Handoff Pattern"
+    type: "snippet"
+    code: "from swarm import Swarm, Agent\nclient = Swarm()\ndef transfer_to_spanish():\n    return spanish_agent\nenglish_agent = Agent(name=\"English\", instructions=\"You speak English\", functions=[transfer_to_spanish])\nspanish_agent = Agent(name=\"Spanish\", instructions=\"Hablo español\")"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+OpenAI has published Swarm, a minimalist multi-agent orchestration framework. Via [OpenAI Solutions Engineering GitHub](https://github.com/openai/swarm), the repository provides a stark contrast to over-engineered agent libraries.
+
+Swarm operates on two primitive concepts: `Agent` (containing instructions and functions) and `handoffs` (functions that return another Agent). The resulting architecture is transparent, highly testable, and completely stateless.
