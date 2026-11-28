@@ -1,6 +1,6 @@
 # All AI Publication Commands & Operational Rules
 
-Whenever the user triggers any of the following 5 slash commands, execute the designated procedure immediately and thoroughly.
+Whenever the user triggers any of the following 6 slash commands, execute the designated procedure immediately and thoroughly.
 
 ---
 
@@ -108,3 +108,54 @@ Whenever the user triggers any of the following 5 slash commands, execute the de
 1. Execute `node scripts/get-subscribers.js`.
 2. If Resend credentials are present, format all subscribers into a clean Markdown table with Email, Join Date, and Status.
 3. If Resend credentials are not set, inform the user clearly and show how to add `RESEND_API_KEY` and `RESEND_AUDIENCE_ID` in Vercel or local environment.
+
+---
+
+## 6. `/editorsarticle <article text, topic, or draft>`
+**Goal:** Publish an official Editor's Column / Personal Editorial article to the website, authored directly by the Editor-in-Chief.
+
+**Procedure:**
+1. **Editorial Synthesis**:
+   - Parse the user's provided article content, topic, draft notes, or link.
+   - Formulate a compelling, non-hyped technical headline.
+   - Formulate the mandatory **"What Actually Changed"** callout (practical real-world delta).
+   - Extract 3–5 dense takeaway bullets.
+   - Extract or verify actionable artifacts (run command, GitHub repo, or code snippet).
+2. **Strict Schema Formatting**:
+   - Create `src/content/news/editor-<slug>.mdx`.
+   - Set frontmatter:
+     ```yaml
+     title: "<Editor's Headline>"
+     published_at: <ISO-8601 Now>
+     author_slug: "editor-in-chief"
+     category: "deep-dive" # or news / skills / quiet-releases / reddit-hypes
+     original_reporting:
+       outlet_name: "All AI Editorial Desk"
+       url: "https://allai.news/masthead"
+       credit_prefix: "Exclusive editorial analysis by"
+     what_actually_changed: "<Practical, high-signal summary>"
+     key_takeaways:
+       - "<Key point 1>"
+       - "<Key point 2>"
+       - "<Key point 3>"
+     artifacts:
+       - label: "<Artifact Label>"
+         type: "command" # or repo / link / snippet
+         code: "<command or snippet>"
+     image: "/images/news/editor-<slug>.jpg"
+     is_sponsored: false
+     corrections: []
+     ```
+   - Write full-text editorial body preserving the editor's voice, insights, and analysis while strictly adhering to the 10 Core Editorial Corrections.
+3. **Image Acquisition**:
+   - Fetch authentic topic image via single-try SerpApi Google Images:
+     ```bash
+     python scripts/extract_target_image.py --query "<Headline>" --output "public/images/news/editor-<slug>.jpg" --category "deep-dive"
+     ```
+   - If image is not found or times out, immediately fall back to the clean category generic image for this article only.
+4. **Deploy**:
+   - Stage: `git add src/content/news/editor-<slug>.mdx public/images/news/editor-<slug>.jpg`
+   - Commit: `git commit -m "editorial: publish editor column - <slug>"`
+   - Push: `git push origin main` to deploy automatically to Vercel.
+   - Report the live URL to the user.
+
