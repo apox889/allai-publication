@@ -4,8 +4,12 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-900;
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-200 selection:text-emerald-900 transition-colors duration-150;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html.dark body {
+    @apply bg-slate-950 text-slate-100 selection:bg-emerald-900 selection:text-emerald-100;
   }
 }
 
@@ -20,4 +24,9 @@
   border: 1px dashed #cbd5e1;
   border-radius: 0.5rem;
   overflow: hidden;
+}
+
+html.dark .ad-slot-container {
+  background-color: #0f172a;
+  border-color: #334155;
 }

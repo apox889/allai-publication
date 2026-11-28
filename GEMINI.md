@@ -68,7 +68,8 @@ Whenever the user triggers any of the following 5 slash commands, execute the de
 
 **Procedure:**
 1. Run the `allaiwebsite` skill workflow:
-   - Discover the day's high-signal AI news, quiet releases, ecosystem updates (Claude, Antigravity, Codex), and viral tool audits.
+   - Discover the day's high-signal AI news, quiet releases, ecosystem updates (Claude, Antigravity, Codex), viral tool audits, and trending Reddit hypes (`scripts/fetch_reddit_hypes.py`).
+   - Extract authentic images via single-try SerpApi Google Images (`scripts/extract_target_image.py`), falling back to clean local generic images if not found.
    - Verify primary sources and filter out hype.
    - Write 3–5 new `.mdx` articles in `src/content/news/`.
 2. Stage and commit:

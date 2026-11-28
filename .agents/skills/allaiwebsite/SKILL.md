@@ -19,7 +19,8 @@ This skill automates the daily discovery, verification, authoring, and git-publi
 4. **`antigravity`**: Google DeepMind Antigravity, AGY CLI, agentic sidecars, and Gemini 2.0/3.0 developments.
 5. **`codex`**: OpenAI Codex, Operator, reasoning models (o-series), Swarm orchestration, and developer APIs.
 6. **`viral-audit`**: Fact-checking and reality checks on tools hyped on YouTube, Facebook, and TikTok (stripping affiliate fluff, calculating true credit burn rates, providing open-source alternatives).
-7. **`deep-dive`**: Comprehensive architectural teardowns and reproducible benchmarks.
+7. **`reddit-hypes`**: Community pulse audits from r/LocalLLaMA, r/MachineLearning, and r/ClaudeAI, verifying tools trending on Reddit against reproducible developer benchmarks.
+8. **`deep-dive`**: Comprehensive architectural teardowns and reproducible benchmarks.
 
 ---
 

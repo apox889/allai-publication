@@ -17,6 +17,7 @@ const news = defineCollection({
       'viral-audit',
       'deep-dive',
       'skills',
+      'reddit-hypes',
     ]),
     original_reporting: z.object({
       outlet_name: z.string(),
@@ -36,10 +37,13 @@ const news = defineCollection({
       )
       .default([]),
     image: z
-      .object({
-        url: z.string(),
-        alt: z.string().default('Article cover image'),
-      })
+      .union([
+        z.object({
+          url: z.string(),
+          alt: z.string().default('Article cover image'),
+        }),
+        z.string().transform((val) => ({ url: val, alt: 'Article cover image' })),
+      ])
       .optional(),
     is_sponsored: z.boolean().default(false),
     sponsor_name: z.string().optional().default(''),

@@ -1,0 +1,122 @@
+[
+  {
+    "name": "claude-code",
+    "owner": "anthropics",
+    "repo": "https://github.com/anthropics/claude-code",
+    "ecosystem": "Claude",
+    "description": "Anthropic's official terminal agent toolchain for codebase research, editing, and execution.",
+    "stars": "18.4k",
+    "command": "npm install -g @anthropic-ai/claude-code",
+    "badge": "Official Anthropic"
+  },
+  {
+    "name": "mcp-servers",
+    "owner": "modelcontextprotocol",
+    "repo": "https://github.com/modelcontextprotocol/servers",
+    "ecosystem": "Claude",
+    "description": "Official reference MCP servers: SQLite, PostgreSQL, Fetch, Git, Filesystem, Memory, and Brave Search.",
+    "stars": "24.9k",
+    "command": "npx -y @modelcontextprotocol/server-memory",
+    "badge": "Open Standard"
+  },
+  {
+    "name": "awesome-mcp-servers",
+    "owner": "punkpeye",
+    "repo": "https://github.com/punkpeye/awesome-mcp-servers",
+    "ecosystem": "Claude",
+    "description": "Community-curated collection of verified Model Context Protocol servers for Claude Desktop and CLI.",
+    "stars": "12.8k",
+    "command": "git clone https://github.com/punkpeye/awesome-mcp-servers",
+    "badge": "Community"
+  },
+  {
+    "name": "skills",
+    "owner": "vercel-labs",
+    "repo": "https://github.com/vercel-labs/skills",
+    "ecosystem": "Antigravity",
+    "description": "Framework-agnostic agent skills format (SKILL.md) adopted by Antigravity, Claude, and Codex.",
+    "stars": "9.2k",
+    "command": "npx skills add vercel-labs/skills",
+    "badge": "Standard"
+  },
+  {
+    "name": "gemini-cookbook",
+    "owner": "google-gemini",
+    "repo": "https://github.com/google-gemini/cookbook",
+    "ecosystem": "Antigravity",
+    "description": "Production guides and runnable notebooks for Gemini 2.0 Flash Thinking, Multimodal Live WebRTC, and code execution.",
+    "stars": "15.3k",
+    "command": "pip install google-genai",
+    "badge": "Official Google"
+  },
+  {
+    "name": "swarm",
+    "owner": "openai",
+    "repo": "https://github.com/openai/swarm",
+    "ecosystem": "Codex",
+    "description": "OpenAI's educational multi-agent orchestration framework exploring ergonomic coordination routines.",
+    "stars": "22.6k",
+    "command": "pip install git+https://github.com/openai/swarm.git",
+    "badge": "Official OpenAI"
+  },
+  {
+    "name": "openai-realtime-console",
+    "owner": "openai",
+    "repo": "https://github.com/openai/openai-realtime-console",
+    "ecosystem": "Codex",
+    "description": "Reference client for inspecting and testing realtime voice-to-voice agentic function calling.",
+    "stars": "8.7k",
+    "command": "npm install && npm start",
+    "badge": "Audio Agents"
+  },
+  {
+    "name": "smolagents",
+    "owner": "huggingface",
+    "repo": "https://github.com/huggingface/smolagents",
+    "ecosystem": "Open Source",
+    "description": "Hugging Face's minimalist code-first agent framework that writes Python directly instead of JSON tool calls.",
+    "stars": "16.1k",
+    "command": "pip install smolagents",
+    "badge": "Code Agents"
+  },
+  {
+    "name": "autogen",
+    "owner": "microsoft",
+    "repo": "https://github.com/microsoft/autogen",
+    "ecosystem": "Codex",
+    "description": "Multi-agent conversation framework enabling next-gen LLM applications with autonomous teamwork.",
+    "stars": "35.2k",
+    "command": "pip install autogen-agentchat",
+    "badge": "Enterprise"
+  },
+  {
+    "name": "llama_index",
+    "owner": "run-llama",
+    "repo": "https://github.com/run-llama/llama_index",
+    "ecosystem": "Open Source",
+    "description": "Agentic data framework connecting private context with reasoning agents and workflow orchestration.",
+    "stars": "39.4k",
+    "command": "pip install llama-index",
+    "badge": "RAG & Agents"
+  },
+  {
+    "name": "ollama",
+    "owner": "ollama",
+    "repo": "https://github.com/ollama/ollama",
+    "ecosystem": "Open Source",
+    "description": "Local model runner with deterministic Pydantic JSON schemas and tool-calling agent support.",
+    "stars": "118k",
+    "command": "curl -fsSL https://ollama.com/install.sh | sh",
+    "badge": "Local AI"
+  },
+  {
+    "name": "vllm",
+    "owner": "vllm-project",
+    "repo": "https://github.com/vllm-project/vllm",
+    "ecosystem": "Open Source",
+    "description": "High-throughput, low-latency LLM serving engine with chunked prefill, FP8 KV cache, and OpenAI API spec.",
+    "stars": "36.8k",
+    "command": "pip install vllm",
+    "badge": "High Throughput"
+  }
+]

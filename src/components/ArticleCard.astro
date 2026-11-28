@@ -39,26 +39,27 @@ const formattedDate = dateObj.toLocaleDateString('en-US', {
   day: 'numeric',
 });
 
-// Category pills
+// Category pills with light & dark mode support
 const categoryConfig: Record<string, { label: string; class: string; icon: string }> = {
-  'quiet-releases': { label: 'Quiet Release', class: 'bg-purple-100 text-purple-900 border-purple-200', icon: '🤫' },
-  'claude': { label: 'Claude', class: 'bg-orange-100 text-orange-900 border-orange-200', icon: '⚡' },
-  'antigravity': { label: 'Antigravity', class: 'bg-sky-100 text-sky-900 border-sky-200', icon: '🪐' },
-  'codex': { label: 'Codex', class: 'bg-emerald-100 text-emerald-900 border-emerald-200', icon: '🤖' },
-  'viral-audit': { label: 'Reality Check', class: 'bg-rose-100 text-rose-900 border-rose-200', icon: '🚩' },
-  'skills': { label: 'Agent Skills', class: 'bg-teal-100 text-teal-900 border-teal-200', icon: '🛠️' },
-  'deep-dive': { label: 'Deep Dive', class: 'bg-indigo-100 text-indigo-900 border-indigo-200', icon: '🔬' },
-  'news': { label: 'News', class: 'bg-slate-100 text-slate-800 border-slate-200', icon: '📰' },
+  'quiet-releases': { label: 'Quiet Release', class: 'bg-purple-100 dark:bg-purple-950/80 text-purple-900 dark:text-purple-200 border-purple-200 dark:border-purple-800', icon: '🤫' },
+  'claude': { label: 'Claude', class: 'bg-orange-100 dark:bg-orange-950/80 text-orange-900 dark:text-orange-200 border-orange-200 dark:border-orange-800', icon: '⚡' },
+  'antigravity': { label: 'Antigravity', class: 'bg-sky-100 dark:bg-sky-950/80 text-sky-900 dark:text-sky-200 border-sky-200 dark:border-sky-800', icon: '🪐' },
+  'codex': { label: 'Codex', class: 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800', icon: '🤖' },
+  'viral-audit': { label: 'Reality Check', class: 'bg-rose-100 dark:bg-rose-950/80 text-rose-900 dark:text-rose-200 border-rose-200 dark:border-rose-800', icon: '🚩' },
+  'reddit-hypes': { label: 'Reddit Hype 🔥', class: 'bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-800', icon: '🔥' },
+  'skills': { label: 'Agent Skills', class: 'bg-teal-100 dark:bg-teal-950/80 text-teal-900 dark:text-teal-200 border-teal-200 dark:border-teal-800', icon: '🛠️' },
+  'deep-dive': { label: 'Deep Dive', class: 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-900 dark:text-indigo-200 border-indigo-200 dark:border-indigo-800', icon: '🔬' },
+  'news': { label: 'News', class: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700', icon: '📰' },
 };
 
-const badge = categoryConfig[data.category] || { label: data.category, class: 'bg-slate-100 text-slate-800 border-slate-200', icon: '📄' };
+const badge = categoryConfig[data.category] || { label: data.category, class: 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700', icon: '📄' };
 const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
 ---
 
-<article class="group flex flex-col justify-between h-full bg-white transition-all duration-200">
+<article class="group flex flex-col justify-between h-full bg-white dark:bg-slate-900/60 p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200">
   <div>
     <!-- Cover Image Container (Fixed Aspect Ratio for 0.00 CLS) -->
-    <a href={`/news/${slug}`} class="block relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100 border border-slate-200/80 mb-3.5 shadow-xs">
+    <a href={`/news/${slug}`} class="block relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/60 mb-3 shadow-xs">
       <img
         src={imageUrl}
         alt={data.image?.alt || data.title}
@@ -81,52 +82,52 @@ const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
       )}
     </a>
 
-    <!-- Metadata Line: e.g. "Aug 31 · 4 min read" -->
-    <div class="flex items-center justify-between text-[11px] text-slate-500 font-medium mb-1.5">
+    <!-- Metadata Line -->
+    <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium mb-1.5">
       <div class="flex items-center gap-1.5">
         <time datetime={dateObj.toISOString()}>{formattedDate}</time>
         <span>·</span>
         <span>4 min read</span>
       </div>
       {data.artifacts && data.artifacts.length > 0 && (
-        <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-mono font-semibold">
+        <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800 px-1.5 py-0.5 rounded font-mono font-semibold">
           🛠️ {data.artifacts.length} {data.artifacts.length === 1 ? 'Artifact' : 'Artifacts'}
         </span>
       )}
     </div>
 
-    <!-- Title (Clean Sans-Serif Headline) -->
-    <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug mb-2 group-hover:text-emerald-700 transition-colors line-clamp-2">
+    <!-- Title -->
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-snug mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2">
       <a href={`/news/${slug}`}>
         {data.title}
       </a>
     </h2>
 
-    <!-- Prominent Attribution Line (Rule II.iii) -->
-    <div class="text-[11px] text-slate-500 mb-2.5">
+    <!-- Prominent Attribution Line -->
+    <div class="text-[11px] text-slate-500 dark:text-slate-400 mb-2.5">
       <span>{data.original_reporting.credit_prefix || 'Via'}:</span>{' '}
       <a
         href={data.original_reporting.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="font-semibold text-slate-700 hover:text-emerald-700 underline inline-flex items-center gap-0.5"
+        class="font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 underline inline-flex items-center gap-0.5"
       >
         <span>{data.original_reporting.outlet_name}</span>
         <span class="text-[9px]">↗</span>
       </a>
     </div>
 
-    <!-- "What Actually Changed" Compact Snippet (Rule I.i) -->
-    <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-3">
+    <!-- "What Actually Changed" Compact Snippet -->
+    <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-3">
       {data.what_actually_changed}
     </p>
   </div>
 
   <!-- Card Action Link -->
-  <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+  <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
     <a
       href={`/news/${slug}`}
-      class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 group-hover:underline"
+      class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 inline-flex items-center gap-1 group-hover:underline"
     >
       <span>Read Breakdown</span>
       <span class="text-sm">›</span>

@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = "All AI — Verified AI Signal. Zero Hype.",
-  description = "A zero-fluff, high-trust AI publication covering what actually changed, unhyped quiet releases, platform tooling (Claude, Antigravity, Codex), and viral tool audits.",
+  description = "A zero-fluff, high-trust AI publication covering what actually changed, unhyped quiet releases, platform tooling (Claude, Antigravity, Codex), viral tool audits, and agentic skills.",
   ogType = "website",
 } = Astro.props;
 
@@ -39,12 +39,30 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://allai.ne
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
 
+    <!-- Dark Mode Initializer Script (No Flash of Unstyled Theme) -->
+    <script is:inline>
+      const getInitialTheme = () => {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+          return localStorage.getItem('theme');
+        }
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      };
+      if (getInitialTheme() === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    </script>
+
     <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
-  <body class="min-h-screen flex flex-col justify-between">
+  <body class="min-h-screen flex flex-col justify-between bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
     <Header />
     <main class="flex-grow">
       <slot />

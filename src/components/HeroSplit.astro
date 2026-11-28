@@ -40,17 +40,17 @@ const formattedDate = new Date(data.published_at).toLocaleDateString('en-US', {
 const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
 ---
 
-<section class="border-b border-slate-200 bg-white py-10 sm:py-14">
+<section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-10 sm:py-14 transition-colors duration-150">
   <div class="max-w-7xl mx-auto px-4 sm:px-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <!-- Left Column: Big Headline & Signal Callout -->
       <div class="lg:col-span-6 flex flex-col justify-center">
         <!-- Category & Date Header -->
         <div class="flex items-center gap-2 mb-3">
-          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 uppercase tracking-wider">
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 uppercase tracking-wider">
             Featured Story
           </span>
-          <time datetime={new Date(data.published_at).toISOString()} class="text-xs text-slate-500 font-medium">
+          <time datetime={new Date(data.published_at).toISOString()} class="text-xs text-slate-500 dark:text-slate-400 font-medium">
             {formattedDate}
           </time>
           {data.is_sponsored && (
@@ -59,20 +59,20 @@ const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
         </div>
 
         <!-- Huge Main Headline (Wix Blog Aesthetic) -->
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15] mb-4 hover:text-emerald-700 transition-colors">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-4 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
           <a href={`/news/${slug}`}>
             {data.title}
           </a>
         </h1>
 
         <!-- Sentence 1-2 Prominent Source Attribution (Rule II.iii) -->
-        <div class="text-xs text-slate-600 mb-4">
+        <div class="text-xs text-slate-600 dark:text-slate-400 mb-4">
           <span>{data.original_reporting.credit_prefix || 'Via'}:</span>{' '}
           <a
             href={data.original_reporting.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-bold text-slate-900 hover:text-emerald-700 underline inline-flex items-center gap-1"
+            class="font-bold text-slate-900 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 underline inline-flex items-center gap-1"
           >
             <span>{data.original_reporting.outlet_name}</span>
             <span class="text-[10px]">↗</span>
@@ -80,8 +80,8 @@ const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
         </div>
 
         <!-- "What Actually Changed" Callout Box (Rule I.i) -->
-        <div class="rounded-xl bg-emerald-50/80 border border-emerald-300 p-4 mb-5 text-sm text-emerald-950">
-          <div class="flex items-center gap-1.5 font-bold uppercase tracking-wider text-xs text-emerald-900 mb-1">
+        <div class="rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 p-4 mb-5 text-sm text-emerald-950 dark:text-emerald-200">
+          <div class="flex items-center gap-1.5 font-bold uppercase tracking-wider text-xs text-emerald-900 dark:text-emerald-300 mb-1">
             <span>⚡</span>
             <span>What Actually Changed:</span>
           </div>
@@ -94,9 +94,9 @@ const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
         <div>
           <a
             href={`/news/${slug}`}
-            class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-emerald-700 transition-colors group"
+            class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors group"
           >
-            <span class="underline underline-offset-4 decoration-2 decoration-emerald-500 group-hover:decoration-emerald-700">Read Full Breakdown</span>
+            <span class="underline underline-offset-4 decoration-2 decoration-emerald-500 group-hover:decoration-emerald-600">Read Full Breakdown</span>
             <span class="text-lg group-hover:translate-x-1 transition-transform">›</span>
           </a>
         </div>
@@ -106,7 +106,7 @@ const imageUrl = data.image?.url || `/images/news/${slug}.jpg`;
       <div class="lg:col-span-6">
         <a
           href={`/news/${slug}`}
-          class="block relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg border border-slate-200 group"
+          class="block relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-900 shadow-lg border border-slate-200 dark:border-slate-800 group"
         >
           <img
             src={imageUrl}
