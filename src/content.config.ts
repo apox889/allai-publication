@@ -16,6 +16,7 @@ const news = defineCollection({
       'codex',
       'viral-audit',
       'deep-dive',
+      'skills',
     ]),
     original_reporting: z.object({
       outlet_name: z.string(),
@@ -34,6 +35,12 @@ const news = defineCollection({
         })
       )
       .default([]),
+    image: z
+      .object({
+        url: z.string(),
+        alt: z.string().default('Article cover image'),
+      })
+      .optional(),
     is_sponsored: z.boolean().default(false),
     sponsor_name: z.string().optional().default(''),
     sponsor_disclosure: z.string().optional().default(''),

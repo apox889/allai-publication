@@ -1,0 +1,35 @@
+---
+title: "Awesome Model Context Protocol (MCP) Servers: The Top 15 GitHub Repositories"
+published_at: 2026-11-27T16:00:00Z
+updated_at: 2026-11-27T16:00:00Z
+author_slug: "editorial-team"
+category: "skills"
+
+original_reporting:
+  outlet_name: "MCP Community GitHub Registry"
+  url: "https://github.com/modelcontextprotocol/servers"
+  credit_prefix: "Via"
+
+what_actually_changed: "Over 200 open-source MCP servers have emerged, allowing agents to natively query PostgreSQL databases, inspect Brave Search results, execute Docker commands, and read Notion wikis."
+
+key_takeaways:
+  - "Top servers include: Postgres, Filesystem, GitHub, Git, Brave Search, and Puppeteer."
+  - "All servers communicate through local STDIO processes without exposing API ports."
+  - "Compatible identically across Claude Code, Antigravity IDE, and Cursor."
+
+artifacts:
+  - label: "Multi-Server Config Example"
+    type: "snippet"
+    code: "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/workspace\"]\n    },\n    \"git\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-git\"]\n    }\n  }\n}"
+
+image:
+  url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+  alt: "Model Context Protocol Servers Network"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+The open Model Context Protocol has sparked a vibrant ecosystem of modular server packages. Via [MCP Community GitHub Registry](https://github.com/modelcontextprotocol/servers), developers can grant agents access to external systems with standardized security guarantees.

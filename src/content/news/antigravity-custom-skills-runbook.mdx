@@ -1,0 +1,37 @@
+---
+title: "Authoring Custom Skills in Google Antigravity: The Complete Architecture Blueprint"
+published_at: 2026-11-28T09:00:00Z
+updated_at: 2026-11-28T09:00:00Z
+author_slug: "editorial-team"
+category: "skills"
+
+original_reporting:
+  outlet_name: "Antigravity Customization Documentation"
+  url: "https://deepmind.google/technologies/gemini/"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Antigravity standardizes skill directories with YAML frontmatter, progressive disclosure triggers, and scheduled background sidecars."
+
+key_takeaways:
+  - "Skills live in .agents/skills/<name>/SKILL.md or ~/.gemini/config/skills/."
+  - "Supports procedural multi-step runbooks without eating active context memory."
+  - "Can be scheduled as independent cron sidecars with isolated permission grants."
+
+artifacts:
+  - label: "Skill Directory Scaffold"
+    type: "command"
+    code: "mkdir -p .agents/skills/my-skill && echo \"---\nname: my-skill\ndescription: Concise trigger\n---\" > .agents/skills/my-skill/SKILL.md"
+
+image:
+  url: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80"
+  alt: "Antigravity Skills Blueprint"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Antigravity 2.0 has pioneered a modular customization architecture that makes agents truly adaptable to specific codebases. Original reporting by [Antigravity Customization Documentation](https://deepmind.google/technologies/gemini/).
+
+By separating rules (which apply globally) from skills (which load dynamically on task intent), Antigravity ensures the model's reasoning capacity remains sharp and laser-focused on the task at hand.

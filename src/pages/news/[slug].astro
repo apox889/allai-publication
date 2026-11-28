@@ -79,6 +79,18 @@ const formattedDate = new Date(data.published_at).toLocaleDateString('en-US', {
       <span class="text-[11px] text-slate-400">By {data.author_slug}</span>
     </div>
 
+    <!-- Article Hero Cover Image (Fixed Aspect Ratio for Zero CLS) -->
+    {data.image?.url && (
+      <div class="mb-8 rounded-xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/9] w-full bg-slate-900">
+        <img
+          src={data.image.url}
+          alt={data.image.alt || data.title}
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+      </div>
+    )}
+
     <!-- Mandatory "What Actually Changed" Signal Box (Rule I.i) -->
     <WhatChangedBox text={data.what_actually_changed} />
 

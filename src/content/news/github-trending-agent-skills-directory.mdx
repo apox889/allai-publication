@@ -1,0 +1,48 @@
+---
+title: "The Rise of Agent Skills on GitHub: How Executable Runbooks Replace Static Prompts"
+published_at: 2026-11-25T14:00:00Z
+updated_at: 2026-11-25T14:00:00Z
+author_slug: "editorial-team"
+category: "skills"
+
+original_reporting:
+  outlet_name: "GitHub Agent Skills Ecosystem"
+  url: "https://github.com/topics/agent-skills"
+  credit_prefix: "Original reporting by"
+
+what_actually_changed: "Developers are migrating away from massive monolithic prompt instructions toward version-controlled SKILL.md packages that load procedurally when matching tasks are detected."
+
+key_takeaways:
+  - "Reduces agent prompt context consumption by over 70% using progressive disclosure."
+  - "Pairs structured YAML metadata with executable CLI scripts and verified reference schemas."
+  - "Adopted natively across Antigravity, Claude Code, and Roo Code ecosystems."
+
+artifacts:
+  - label: "Minimal SKILL.md Blueprint"
+    type: "snippet"
+    code: "---\nname: git-release\ndescription: Automated version tagging and GitHub release generation.\n---\n# Procedures\n1. Run tests\n2. Tag commit\n3. Push release"
+  - label: "Trending Skills Topic"
+    type: "link"
+    url: "https://github.com/topics/agent-skills"
+
+image:
+  url: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80"
+  alt: "GitHub Agent Skills Architecture"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Across GitHub, a major paradigm shift has taken place in how developers customize AI coding assistants. Original reporting by [GitHub Agent Skills Ecosystem](https://github.com/topics/agent-skills). Instead of pasting thousand-line system prompts into configuration files, engineers are authoring modular, self-contained **Skills**.
+
+## The Flaw of Monolithic Prompts
+
+When you paste guidelines for testing, deployment, database migrations, and styling into a single system prompt, two problems occur:
+1. **Context Contamination**: The LLM confuses rules from different domains, applying migration constraints to frontend UI components.
+2. **Context Window Tax**: You pay input token costs for rules that are completely irrelevant to 90% of turns.
+
+## The Skill Standard
+
+A skill bundles instructions, scripts, and examples into a discrete directory. By registering only the skill's name and intent trigger, the runtime stays lean until you actually request the task.

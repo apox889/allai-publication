@@ -17,6 +17,10 @@ interface Props {
       what_actually_changed: string;
       key_takeaways: string[];
       artifacts?: Array<{ label: string }>;
+      image?: {
+        url: string;
+        alt: string;
+      };
       is_sponsored?: boolean;
       sponsor_name?: string;
       sponsor_disclosure?: string;
@@ -33,98 +37,139 @@ const formattedDate = new Date(data.published_at).toLocaleDateString('en-US', {
   year: 'numeric',
 });
 
-const categoryLabels: Record<string, { label: string; class: string }> = {
-  'quiet-releases': { label: 'Quiet Release', class: 'bg-purple-100 text-purple-800 border-purple-200' },
-  'claude': { label: 'Claude', class: 'bg-orange-100 text-orange-800 border-orange-200' },
-  'antigravity': { label: 'Antigravity', class: 'bg-sky-100 text-sky-800 border-sky-200' },
-  'codex': { label: 'Codex', class: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-  'viral-audit': { label: 'Reality Check', class: 'bg-rose-100 text-rose-800 border-rose-200' },
-  'deep-dive': { label: 'Deep Dive', class: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
-  'news': { label: 'News', class: 'bg-slate-100 text-slate-800 border-slate-200' },
+const categoryConfig: Record<string, { label: string; class: string; icon: string; gradient: string }> = {
+  'quiet-releases': { label: 'Quiet Release', class: 'bg-purple-100 text-purple-800 border-purple-200', icon: '🤫', gradient: 'from-purple-900 to-indigo-950' },
+  'claude': { label: 'Claude', class: 'bg-orange-100 text-orange-800 border-orange-200', icon: '⚡', gradient: 'from-orange-950 to-amber-950' },
+  'antigravity': { label: 'Antigravity', class: 'bg-sky-100 text-sky-800 border-sky-200', icon: '🪐', gradient: 'from-sky-950 to-blue-950' },
+  'codex': { label: 'Codex', class: 'bg-emerald-100 text-emerald-800 border-emerald-200', icon: '🤖', gradient: 'from-emerald-950 to-teal-950' },
+  'viral-audit': { label: 'Reality Check', class: 'bg-rose-100 text-rose-800 border-rose-200', icon: '🚩', gradient: 'from-rose-950 to-red-950' },
+  'skills': { label: 'Agent Skills', class: 'bg-teal-100 text-teal-800 border-teal-200', icon: '🛠️', gradient: 'from-teal-950 to-cyan-950' },
+  'deep-dive': { label: 'Deep Dive', class: 'bg-indigo-100 text-indigo-800 border-indigo-200', icon: '🔬', gradient: 'from-indigo-950 to-slate-950' },
+  'news': { label: 'News', class: 'bg-slate-100 text-slate-800 border-slate-200', icon: '📰', gradient: 'from-slate-900 to-slate-950' },
 };
 
-const badge = categoryLabels[data.category] || { label: data.category, class: 'bg-slate-100 text-slate-800 border-slate-200' };
+const badge = categoryConfig[data.category] || { label: data.category, class: 'bg-slate-100 text-slate-800 border-slate-200', icon: '📄', gradient: 'from-slate-900 to-slate-950' };
 ---
 
-<article class={`rounded-xl border p-5 sm:p-6 transition-all duration-200 hover:shadow-md ${
+<article class={`rounded-xl border overflow-hidden transition-all duration-200 hover:shadow-lg ${
   data.is_sponsored 
     ? 'bg-amber-50/40 border-amber-300' 
     : 'bg-white border-slate-200 hover:border-slate-300'
 }`}>
-  <!-- Top Meta Strip -->
-  <div class="flex items-center justify-between gap-2 mb-3">
-    <div class="flex items-center gap-2">
-      <span class={`px-2.5 py-0.5 rounded text-[11px] font-semibold border ${badge.class}`}>
+  <!-- Cover Image Container (Fixed Aspect Ratio for Zero CLS) -->
+  <a href={`/news/${slug}`} class="block relative aspect-[16/9] w-full overflow-hidden bg-slate-900 group">
+    {data.image?.url ? (
+      <img
+        src={data.image.url}
+        alt={data.image.alt || data.title}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+    ) : (
+      <!-- Stylish Tech Gradient Fallback with Category Badge & Circuit pattern -->
+      <div class={`w-full h-full bg-gradient-to-br ${badge.gradient} flex flex-col justify-between p-6 relative overflow-hidden group-hover:brightness-110 transition-all`}>
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="flex items-center justify-between z-10">
+          <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-white/10 text-white/90 backdrop-blur border border-white/20">
+            {badge.label}
+          </span>
+          <span class="text-2xl">{badge.icon}</span>
+        </div>
+        <div class="z-10">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-bold block mb-1">
+            Verified AI Signal
+          </span>
+          <p class="text-white text-base font-bold line-clamp-2 leading-snug drop-shadow-sm">
+            {data.title}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Category Floating Pill Over Image -->
+    <div class="absolute top-3 left-3 z-10">
+      <span class={`px-2.5 py-1 rounded text-[11px] font-bold tracking-wide shadow-sm backdrop-blur ${badge.class}`}>
         {badge.label}
       </span>
-      <time datetime={new Date(data.published_at).toISOString()} class="text-xs text-slate-500">
-        {formattedDate}
-      </time>
     </div>
 
     {data.is_sponsored && (
-      <SponsoredBadge sponsorName={data.sponsor_name} disclosure={data.sponsor_disclosure} />
+      <div class="absolute top-3 right-3 z-10">
+        <SponsoredBadge sponsorName={data.sponsor_name} disclosure={data.sponsor_disclosure} />
+      </div>
     )}
-  </div>
+  </a>
 
-  <!-- Headline -->
-  <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mb-2 hover:text-emerald-700 transition-colors">
-    <a href={`/news/${slug}`}>
-      {data.title}
-    </a>
-  </h2>
-
-  <!-- Prominent Source Credit (Sentences 1-2 attribution rule) -->
-  <div class="text-xs text-slate-600 mb-3.5">
-    <span>{data.original_reporting.credit_prefix || 'Via'}:</span>{' '}
-    <a
-      href={data.original_reporting.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="font-semibold text-slate-800 hover:text-emerald-700 underline inline-flex items-center gap-0.5"
-    >
-      <span>{data.original_reporting.outlet_name}</span>
-      <span class="text-[10px]">↗</span>
-    </a>
-  </div>
-
-  <!-- Mandatory "What Actually Changed" Signal Box -->
-  <div class="rounded-lg bg-emerald-50/80 border border-emerald-300/80 p-3.5 mb-4 text-xs sm:text-sm text-emerald-950">
-    <div class="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[11px] text-emerald-900 mb-1">
-      <span>⚡</span>
-      <span>What Actually Changed:</span>
-    </div>
-    <p class="font-medium leading-relaxed">
-      {data.what_actually_changed}
-    </p>
-  </div>
-
-  <!-- Scannable Bullets (Inverted Pyramid) -->
-  <div class="mb-4">
-    <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 pl-4 list-disc marker:text-emerald-500">
-      {data.key_takeaways.slice(0, 3).map((bullet) => (
-        <li class="leading-relaxed">{bullet}</li>
-      ))}
-    </ul>
-  </div>
-
-  <!-- Card Footer -->
-  <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-    <div class="flex items-center gap-2">
-      {data.artifacts && data.artifacts.length > 0 && (
-        <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
-          <span>🛠️</span>
-          <span>{data.artifacts.length} {data.artifacts.length === 1 ? 'Artifact' : 'Artifacts'}</span>
-        </span>
-      )}
+  <!-- Card Body Content -->
+  <div class="p-5 sm:p-6">
+    <!-- Date and Author Strip -->
+    <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+      <time datetime={new Date(data.published_at).toISOString()}>
+        {formattedDate}
+      </time>
+      <span class="text-[11px] text-slate-400">By {data.author_slug}</span>
     </div>
 
-    <a
-      href={`/news/${slug}`}
-      class="font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 group"
-    >
-      <span>Full Breakdown</span>
-      <span class="group-hover:translate-x-0.5 transition-transform">→</span>
-    </a>
+    <!-- Headline -->
+    <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 mb-2.5 hover:text-emerald-700 transition-colors">
+      <a href={`/news/${slug}`}>
+        {data.title}
+      </a>
+    </h2>
+
+    <!-- Prominent Source Credit (Sentences 1-2 attribution rule) -->
+    <div class="text-xs text-slate-600 mb-3.5">
+      <span>{data.original_reporting.credit_prefix || 'Via'}:</span>{' '}
+      <a
+        href={data.original_reporting.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-slate-800 hover:text-emerald-700 underline inline-flex items-center gap-0.5"
+      >
+        <span>{data.original_reporting.outlet_name}</span>
+        <span class="text-[10px]">↗</span>
+      </a>
+    </div>
+
+    <!-- Mandatory "What Actually Changed" Signal Box -->
+    <div class="rounded-lg bg-emerald-50/80 border border-emerald-300/80 p-3.5 mb-4 text-xs sm:text-sm text-emerald-950">
+      <div class="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[11px] text-emerald-900 mb-1">
+        <span>⚡</span>
+        <span>What Actually Changed:</span>
+      </div>
+      <p class="font-medium leading-relaxed">
+        {data.what_actually_changed}
+      </p>
+    </div>
+
+    <!-- Scannable Bullets (Inverted Pyramid) -->
+    <div class="mb-4">
+      <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 pl-4 list-disc marker:text-emerald-500">
+        {data.key_takeaways.slice(0, 3).map((bullet) => (
+          <li class="leading-relaxed">{bullet}</li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Card Footer -->
+    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2">
+        {data.artifacts && data.artifacts.length > 0 && (
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+            <span>🛠️</span>
+            <span>{data.artifacts.length} {data.artifacts.length === 1 ? 'Artifact' : 'Artifacts'}</span>
+          </span>
+        )}
+      </div>
+
+      <a
+        href={`/news/${slug}`}
+        class="font-semibold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 group"
+      >
+        <span>Full Breakdown</span>
+        <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+      </a>
+    </div>
   </div>
 </article>

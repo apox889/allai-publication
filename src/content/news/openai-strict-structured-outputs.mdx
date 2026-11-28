@@ -22,6 +22,9 @@ artifacts:
     type: "snippet"
     code: "from pydantic import BaseModel\nclass Step(BaseModel):\n    explanation: str\n    output: str\nclass MathSolution(BaseModel):\n    steps: list[Step]\n    final_answer: str\n\ncompletion = client.beta.chat.completions.parse(\n    model=\"gpt-4o-2024-08-06\",\n    messages=[{\"role\": \"user\", \"content\": \"Solve 8x + 7 = -23\"}],\n    response_format=MathSolution,\n)"
 
+image:
+  url: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=80"
+  alt: "Cover visual for openai-strict-structured-outputs.mdx"
 is_sponsored: false
 sponsor_name: ""
 sponsor_disclosure: ""
