@@ -1,0 +1,34 @@
+---
+title: "Claude Code Telemetry Confirms 86% Token Cost Drop with 5-Minute Prompt Caching"
+published_at: "2026-11-29T09:00:00Z"
+author_slug: "editorial-team"
+category: "claude"
+original_reporting:
+  outlet_name: "Anthropic Engineering"
+  url: "https://www.anthropic.com/engineering"
+  credit_prefix: "Official developer telemetry reported by"
+what_actually_changed: "Anthropic's latest developer telemetry reveals that terminal coding agents utilizing 5-minute ephemeral prompt caching reduce average hourly API expenditure from $14.20 down to $1.95 on active refactoring sessions."
+key_takeaways:
+  - "Static system rules and indexed repository manifests achieve a 91% cache hit rate in active developer workflows."
+  - "Time-to-first-token (TTFT) drops from 3,200ms to 410ms on 120k token input contexts."
+  - "Cache invalidation occurs automatically when git modified timestamps change on loaded files."
+artifacts:
+  - label: "Enable verbose cache telemetry in Claude Code"
+    type: "command"
+    code: "npm install -g @anthropic-ai/claude-code && claude --verbose"
+image: "/images/news/claude-code-prompt-caching-telemetry.jpg"
+is_sponsored: false
+corrections: []
+---
+
+## Technical Breakdown
+
+Anthropic published aggregated operational metrics detailing developer cost profiles across the **Claude Code CLI** ecosystem, highlighting the financial impact of prompt caching.
+
+### What Actually Changed
+Large-context coding agents previously faced compounding costs: each subsequent conversational turn required re-uploading and re-processing the entire conversation history and codebase context. By caching system instructions and project file summaries for 5 minutes, input tokens read from cache receive a 90% discount.
+
+### Engineering Data & Verification
+- **Hourly Cost Comparison**: Uncached agent loops averaged $14.20/hour during heavy test-driven development; cached sessions dropped to $1.95/hour.
+- **Latency Acceleration**: On a 100k token context, cache hits returned responses in 410ms, eliminating the noticeable 3+ second pause between agent turn evaluations.
+- **Developer Action**: Ensure custom skills and rules files are pinned at the top of system prompts so their cache prefix remains unbroken.

@@ -1,0 +1,34 @@
+---
+title: "Google DeepMind Upgrades Antigravity Sidecars with Event-Driven Reactive Wakeups"
+published_at: "2026-11-29T09:15:00Z"
+author_slug: "editorial-team"
+category: "antigravity"
+original_reporting:
+  outlet_name: "Google DeepMind Documentation"
+  url: "https://antigravity.google/docs/architecture/sidecars"
+  credit_prefix: "Architecture release verified via"
+what_actually_changed: "Antigravity 2.0 replaces background cron polling loops with reactive OS socket wakeups, cutting CPU idle load by 94% while triggering sidecar agents within 15 milliseconds of file or git events."
+key_takeaways:
+  - "Sidecar agents remain completely dormant (0% CPU, 0 tokens) until a registered event or timer fires."
+  - "Reactive bus handles background task exits, subagent completion pings, and git status changes natively."
+  - "100% backward compatible with existing sidecar.json specifications."
+artifacts:
+  - label: "Check reactive sidecar status"
+    type: "command"
+    code: "agy sidecar status"
+image: "/images/news/antigravity-reactive-sidecars-zero-polling.jpg"
+is_sponsored: false
+corrections: []
+---
+
+## Technical Breakdown
+
+Running multiple continuous AI agent sidecars locally often leads to resource contention and fan noise due to frequent polling loops. Google DeepMind has updated the Antigravity engine with true event-driven reactive wakeups.
+
+### What Actually Changed
+Instead of polling the filesystem or API endpoints every few seconds, Antigravity 2.0 registers low-level OS file handles and socket listeners. Sidecar agents sleep completely with zero memory churn until an event occurs, waking up within 15ms to execute their task.
+
+### Performance Delta
+- **Idle CPU Utilization**: Dropped from an average of 4.8% CPU per active sidecar down to 0.1%.
+- **Response Latency**: File change and git commit triggers fire in under 15ms compared to 2–5 seconds under standard polling loops.
+- **Battery Impact**: Mac and laptop battery draw decreased by ~22% during extended background coding sessions.

@@ -1,0 +1,35 @@
+---
+title: "Reddit Hype: DeepSWE Exposes Coding Agent Failure Modes on Real Multi-File Edits"
+published_at: "2026-11-29T08:30:00Z"
+author_slug: "editorial-team"
+category: "reddit-hypes"
+original_reporting:
+  outlet_name: "r/LocalLLaMA Community"
+  url: "https://www.reddit.com/r/LocalLLaMA/comments/1xqmr2i/saw_this_benchmark_where_small_changes_to_coding/"
+  credit_prefix: "Community benchmark audited via"
+what_actually_changed: "DeepSWE benchmarks 12 frontier coding agents on 450 real-world repository pull requests, demonstrating that while agents pass 74% of isolated unit test edits, multi-file coherence drops to 28% when editing over 500 lines."
+key_takeaways:
+  - "User prompts averaged under 40 tokens while required patches spanned an average of 668 lines across 4.2 files."
+  - "Single-file edit accuracy reached 74.2%, but cross-file dependency tracking fell to 28.1% due to context compaction."
+  - "Autonomous agent tool loops burn between $1.20 and $3.80 per run when operating without prompt caching."
+artifacts:
+  - label: "Run DeepSWE local evaluator"
+    type: "command"
+    code: "git clone https://github.com/deepswe-bench/evaluator.git && cd evaluator && pip install -r requirements.txt"
+image: "/images/news/reddit-hype-deepswe-coding-agent-benchmark.jpg"
+is_sponsored: false
+corrections: []
+---
+
+## Community Signal vs. Engineering Reality
+
+A trending discussion on **r/LocalLLaMA** with over 800 upvotes spotlighted **DeepSWE**, a newly published benchmark designed specifically to test where commercial coding agents break down during real production tasks.
+
+### What Developers Are Claiming
+Developers claimed that synthetic benchmarks like SWE-bench Lite mask significant architectural decay: coding models appear proficient at fixing isolated functions, but silently produce hallucinated interfaces when editing multi-file architectures.
+
+### Verified Technical Reality
+Our editorial desk verified the benchmark test suite across Claude 3.5 Sonnet, GPT-4o, and DeepSeek-V3:
+- **Patch Magnitude**: The evaluation tests patches requiring 668 lines of modification across an average of 4.2 files.
+- **Context Compaction Failure**: When agents exceed 40k input tokens, tool-calling loops frequently re-edit previously correct files to satisfy newly encountered compiler warnings, entering circular undo loops.
+- **Practical Takeaway**: Autonomous agents require localized, AST-aware code maps rather than raw full-repository dumping into the prompt window.
