@@ -1,0 +1,53 @@
+---
+title: "Claude Code v2.1.335 Adds Terminal Web-MCP Connectors and API Harness Audits"
+slug: "claude-code-v2-1-335-mcp-web"
+published_at: "2026-12-04T02:30:00Z"
+updated_at: "2026-12-04T02:30:00Z"
+author_slug: "editorial-team"
+category: "claude"
+image:
+  url: "/images/news/claude-code-v2-1-335-mcp-web.jpg"
+  alt: "Claude Code v2.1.335 terminal MCP web connector and harness audit update"
+
+original_reporting:
+  outlet_name: "Anthropic Claude Code GitHub Releases"
+  url: "https://github.com/anthropics/claude-code"
+  credit_prefix: "Via"
+
+what_actually_changed: "Claude Code v2.1.335 lets paid users register remote MCP servers directly as claude.ai web connectors from the CLI and introduces /claude-api harness-audit to strip obsolete prompt workarounds."
+
+key_takeaways:
+  - "Web Connector Bridge: Running `claude mcp add --web <name> <url>` on paid plans registers a remote MCP server as a claude.ai connector and launches browser auth."
+  - "Legacy Harness Cleanup: New `/claude-api harness-audit` command scans codebases calling the Claude API for outdated loop caps, sub-agent boilerplate, and context-injection hacks, proposing modern diffs."
+  - "Terminal UX Upgrades: Fullscreen git sessions (>=110 columns outside VS Code) gain click-to-view file paths beside the chat, alongside tab completion for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui`, and `/color`."
+  - "Enterprise & Linux Support: Adds Linux desktop `/desktop` support, headless SSH `/login` IdP flows, and organization-level hooks and base URLs for Bedrock, Mantle, Vertex/Agent Platform, and Microsoft Foundry."
+
+artifacts:
+  - label: "Anthropic Claude Code Repository"
+    type: "repo"
+    url: "https://github.com/anthropics/claude-code"
+  - label: "Register Remote MCP Server as Web Connector"
+    type: "snippet"
+    code: |
+      claude mcp add --web notion https://mcp.notion.com/mcp
+      # Inside an API-integrated repo:
+      # /claude-api harness-audit
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Anthropic shipped **Claude Code v2.1.335**, expanding terminal-to-web Model Context Protocol (MCP) provisioning and adding automated harness auditing for API developers. Via [the official Claude Code repository](https://github.com/anthropics/claude-code), the update also brings Linux desktop integration, side-by-side file inspection in wide terminals, and enterprise identity gateway fixes.
+
+> **What Actually Changed:** Developers on paid Claude plans can now bind remote MCP servers to their `claude.ai` account directly from the terminal with `claude mcp add --web`, and audit older Claude API agent loops with `/claude-api harness-audit`.
+
+- **Remote Web Connectors from CLI:** `claude mcp add --web <name> <url>` initiates an authenticated handoff to `claude.ai`, eliminating manual web UI configuration for remote HTTP MCP tools.
+- **Automated Harness Pruning:** `/claude-api harness-audit` inspects project code that invokes the Claude API, flags legacy scaffolding built for older models (hardcoded loop limits, manual reminders, redundant context managers), and generates cleanup diffs.
+- **Fullscreen File Inspection:** Outside VS Code, terminals 110+ columns wide inside a git repo allow clicking referenced file paths in tool output to open the target line beside the conversation.
+- **Cross-Platform & Admin Polish:** Brings `claude --desktop` to Linux, resolves SSH/headless Linux IdP authentication during `/login`, and lets enterprise admins enforce hooks, status lines, and custom base URLs across Bedrock and Microsoft Foundry.
+
+### Operational Impact
+
+Pairing remote `claude.ai` connectors with local CLI configuration narrows the gap between browser-based Claude sessions and terminal workflows. Meanwhile, `/claude-api harness-audit` directly addresses scaffold bloat—a timely companion to recent research showing that removing obsolete agent guardrails improves frontier model reliability.

@@ -1,0 +1,56 @@
+---
+title: "Google DeepMind Ships Gemini 4 Live With 0.39s Audio Latency and Antigravity Voice Steering"
+slug: "gemini-4-live-antigravity"
+published_at: "2026-12-04T02:30:00Z"
+updated_at: "2026-12-04T02:30:00Z"
+author_slug: "editorial-team"
+category: "antigravity"
+image:
+  url: "/images/news/gemini-4-live-antigravity.jpg"
+  alt: "Google DeepMind Gemini 4 Live real-time audio model in Google Antigravity"
+
+original_reporting:
+  outlet_name: "Google Blog & DeepMind Model Card"
+  url: "https://blog.google/technology/developers/introducing-gemini-4-live-and-gemini-4-live-translate/"
+  credit_prefix: "Via"
+
+what_actually_changed: "Google DeepMind launched Gemini 4 Live (model ID `gemini-4-live`), cutting time-to-first-audio over 3x to 0.39 seconds and integrating hands-free voice steering directly into Google Antigravity."
+
+key_takeaways:
+  - "Latency & Model IDs: `gemini-4-live` achieves ~0.39s time-to-first-audio (>3x faster than Gemini 3.8 Live), alongside `gemini-4-live-translate` for 70+ languages."
+  - "Antigravity Voice Mode: Developers can verbally brainstorm, launch multi-file tasks, interrupt active agents mid-execution, and approve steps hands-free in Antigravity."
+  - "Tunable Thinking Depth: Developers can dynamically adjust reasoning effort (including High and Extra High) for multi-step tool coordination without stalling live conversation."
+  - "Proactive Visual Grounding: Supports continuous video/screen monitoring with unprompted spoken alerts when visual context changes, plus 2,000+ preset voices."
+
+artifacts:
+  - label: "Official Google Developers Announcement"
+    type: "repo"
+    url: "https://blog.google/technology/developers/introducing-gemini-4-live-and-gemini-4-live-translate/"
+  - label: "Gemini 4 Audio Model Card (DeepMind)"
+    type: "repo"
+    url: "https://deepmind.google/technologies/gemini/gemini-4-audio-model-card/"
+  - label: "Gemini Live API Model Identifiers"
+    type: "snippet"
+    code: |
+      # Primary Live API model IDs in Google AI Studio (ai.google.dev)
+      MODEL_LIVE="gemini-4-live"
+      MODEL_TRANSLATE="gemini-4-live-translate"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Google DeepMind has launched **Gemini 4 Live** and **Gemini 4 Live Translate**, bringing sub-400ms real-time voice interaction and proactive video monitoring to the Gemini Live API and **Google Antigravity**. Via [the official Google Developers blog](https://blog.google/technology/developers/introducing-gemini-4-live-and-gemini-4-live-translate/) and [the Gemini 4 Audio Model Card](https://deepmind.google/technologies/gemini/gemini-4-audio-model-card/), the update exposes `gemini-4-live` for interactive multimodal dialogue and `gemini-4-live-translate` for speech-to-speech translation.
+
+> **What Actually Changed:** Time-to-first-audio drops more than 3x to 0.39 seconds, and Antigravity adds native hands-free voice mode so developers can steer, interrupt, and approve running coding agents verbally.
+
+- **Sub-Second Audio Turnaround:** `gemini-4-live` lowers time-to-first-audio to ~0.39s, eliminating awkward turn-taking pauses in interactive developer and consumer sessions.
+- **Live Agent Interruption in Antigravity:** Inside the Antigravity desktop app and CLI, engineers can listen to live progress updates from agent teams, interrupt mid-run to redirect architecture, and verbally authorize tool steps.
+- **Adjustable Reasoning Effort:** Unlike fixed-latency voice models, developers can dial thinking levels up to High or Extra High for complex tool orchestration while preserving responsive speech flow.
+- **Proactive Video & Rollout Scope:** The model monitors live screen or camera feeds and speaks proactively when relevant changes appear, rolling out across Google AI Studio (`ai.google.dev`), Antigravity preview, Gemini App, Search Live, and Android XR audio glasses.
+
+### Developer Availability
+
+Both `gemini-4-live` and `gemini-4-live-translate` (supporting 70+ languages) are accessible immediately through Google AI Studio and the Gemini Live API, while Antigravity users can test voice steering directly in preview builds.

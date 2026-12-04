@@ -1,0 +1,58 @@
+---
+title: "Microsoft Research Releases FreeHand: Minimal Bash Harness Beats First-Party Coding Agents"
+slug: "microsoft-freehand-agent-harness"
+published_at: "2026-12-04T02:30:00Z"
+updated_at: "2026-12-04T02:30:00Z"
+author_slug: "editorial-team"
+category: "quiet-releases"
+image:
+  url: "/images/news/microsoft-freehand-agent-harness.jpg"
+  alt: "Microsoft FreeHand minimal single-tool bash agent harness repository card"
+
+original_reporting:
+  outlet_name: "arXiv:2612.02442 & Microsoft FreeHand GitHub"
+  url: "https://arxiv.org/abs/2612.02442"
+  credit_prefix: "Via"
+
+what_actually_changed: "Microsoft Research open-sourced FreeHand under the MIT license, showing that replacing complex agent scaffolding with a ~200-word prompt and a single bash tool scores 5.1 points higher on average at 49% lower cost for frontier models."
+
+key_takeaways:
+  - "Minimal Architecture: Replaces multi-tool harnesses and rigid compaction rules with a single bash tool, self-managed context editing, and a live cost/time/context meter."
+  - "Benchmark Delta: Outperformed first-party vendor harnesses (Codex, Claude Code, Gemini CLI) across all 11 settings on 5 benchmarks, averaging +5.1 points higher at 49% lower cost."
+  - "Model Floor Caveat: Gains apply to frontier models (e.g., GPT-6-astra, Claude Opus 5.5, Gemini 4 Carbon); weaker models still perform better with prescriptive harnesses."
+  - "Security & OS Constraints: Runs unsandboxed with local user permissions by default on macOS and Linux (WSL2 on Windows); untrusted repos require a container or VM."
+
+artifacts:
+  - label: "Microsoft FreeHand GitHub Repository (MIT)"
+    type: "repo"
+    url: "https://github.com/microsoft/FreeHand"
+  - label: "arXiv Technical Paper (2612.02442)"
+    type: "repo"
+    url: "https://arxiv.org/abs/2612.02442"
+  - label: "Install & Launch FreeHand CLI"
+    type: "snippet"
+    code: |
+      uv tool install freehand-ai
+      freehand login
+      freehand -p "fix the failing test"
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+Microsoft Research has released **FreeHand**, an MIT-licensed open-source agent harness that strips away multi-tool scaffolding in favor of a single `bash` tool and model-managed context. Via [the arXiv paper (2612.02442)](https://arxiv.org/abs/2612.02442) and [the Microsoft FreeHand GitHub repository](https://github.com/microsoft/FreeHand), the team demonstrates that heavy orchestration rules act as a bottleneck for frontier coding models.
+
+> **What Actually Changed:** Replacing prescriptive agent scaffolds with a ~200-word runtime description, one `bash` tool, and self-edited conversation history raised benchmark scores by 5.1 points on average while cutting token costs by 49%.
+
+- **Minimal Harness Loop:** Provides frontier models with a ~200-word runtime prompt, a single shell execution tool with model-chosen timeouts, self-edited memory/context, and a live meter tracking elapsed time, context usage, and cost.
+- **Cross-Benchmark Gains:** Evaluated across Terminal-Bench 4, Terminal-Bench Science, Agents' Last Exam, OSWorld 2.1, and AutomationBench, FreeHand beat first-party harnesses (Codex, Claude Code, and Gemini CLI) in all 11 tested configurations.
+- **Frontier-Only Advantage:** Authors caution that weaker models still rely on structured tool wrappers and prescriptive workflows to avoid stalling.
+- **Zero Default Sandbox:** Shell commands execute directly under your local user permissions on macOS and Linux (via WSL2 on Windows), requiring Docker or a VM for untrusted workloads.
+
+### Why It Matters for Engineers
+
+Agent developers routinely spend weeks maintaining custom file-edit tools, grep wrappers, and heuristic context-compaction triggers. FreeHand shows that modern frontier models already know how to inspect files, manage shell timeouts, and prune stale context when given direct terminal control and transparent budget telemetry.
+
+Developers can install the CLI immediately via `uv tool install freehand-ai` or `pip install freehand-ai`, authenticate via `freehand login`, and run interactive (`freehand`), headless (`freehand -p`), or browser-backed (`freehand web`) sessions.

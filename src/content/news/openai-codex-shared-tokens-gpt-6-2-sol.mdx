@@ -1,0 +1,58 @@
+---
+title: "OpenAI Merges ChatGPT and Codex Token Quotas Ahead of GPT-5.6 Retirement"
+slug: "openai-codex-shared-tokens-gpt-6-2-sol"
+published_at: "2026-12-04T02:30:00Z"
+updated_at: "2026-12-04T02:30:00Z"
+author_slug: "editorial-team"
+category: "codex"
+image:
+  url: "/images/news/openai-codex-shared-tokens-gpt-6-2-sol.jpg"
+  alt: "OpenAI Codex shared token usage allowance and GPT-6.2 Sol migration"
+
+original_reporting:
+  outlet_name: "OpenAI GPT-6.2 Sol Model Docs & Announcement"
+  url: "https://developers.openai.com/docs/models/gpt-6.2-sol"
+  credit_prefix: "Via"
+
+what_actually_changed: "OpenAI switched Plus, Pro, and Business subscribers to a single shared token pool across ChatGPT Work and Codex, while phasing out GPT-5.6 Sol and Terra in favor of GPT-6.2 Sol and GPT-6.1 Terra."
+
+key_takeaways:
+  - "Unified Token Quota: Paid plans now draw from one shared token-based allowance across Codex coding sessions and advanced ChatGPT reasoning/Work tasks, replacing separate message caps."
+  - "Instant Chat Exemption: Lightweight Instant chat queries do not consume the shared agentic token pool."
+  - "Model Retirement Timeline: GPT-5.6 Sol and Terra were removed from most Codex pickers on December 2, with automatic thread migrations to GPT-6.2 Sol and GPT-6.1 Terra starting December 23, 2026."
+  - "Usage Telemetry: Developers can inspect remaining shared quota in Settings > Usage or directly inside an active Codex CLI session via `/status`."
+
+artifacts:
+  - label: "OpenAI GPT-6.2 Sol Documentation"
+    type: "repo"
+    url: "https://developers.openai.com/docs/models/gpt-6.2-sol"
+  - label: "Introducing GPT-6.2 Astra and Sol"
+    type: "repo"
+    url: "https://openai.com/index/introducing-gpt-6-2-astra-and-sol/"
+  - label: "Check Shared Codex Quota & Target Model"
+    type: "snippet"
+    code: |
+      # Inside an active Codex CLI session:
+      /status
+
+      # API model identifier for GPT-6.2 Sol:
+      # gpt-6.2-sol
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+OpenAI has unified usage limits for **ChatGPT** and **Codex** under a single shared token allowance while accelerating the deprecation of its GPT-5.6 model tier. Via [the OpenAI GPT-6.2 Sol documentation](https://developers.openai.com/docs/models/gpt-6.2-sol) and [the GPT-6.2 Astra and Sol release notes](https://openai.com/index/introducing-gpt-6-2-astra-and-sol/), paid subscribers on Plus, Pro, and Business plans now share one token budget across agentic coding and deep ChatGPT workflows.
+
+> **What Actually Changed:** Heavy ChatGPT research or Work sessions now directly reduce your available Codex coding quota, and older GPT-5.6 Sol/Terra threads will automatically migrate to GPT-6.2 Sol and GPT-6.1 Terra on December 23, 2026.
+
+- **Token Accounting Over Message Caps:** Consumption is calculated strictly by input and output tokens processed rather than fixed prompt counts, meaning high reasoning-effort settings drain the pool faster.
+- **Unrestricted Lightweight Chat:** Standard Instant chat queries remain exempt from the shared pool, isolating routine Q&A from agentic budgets.
+- **Model Picker Cleanup:** OpenAI removed GPT-5.6 Sol and GPT-5.6 Terra from most Codex pickers on December 2; general access ends December 23, though GPT-5.6 Sol remains available for approved defensive cybersecurity work under *Daybreak Blue*.
+- **In-Session Quota Checks:** Developers can verify remaining token allowance and reset timers via **Settings > Usage** or by running `/status` inside Codex CLI.
+
+### Budgeting Implications for Developers
+
+Teams using Codex heavily alongside ChatGPT Work should monitor reasoning-effort sliders beneath the composer, as extra-deep planning passes directly compete with daily coding throughput until quota resets or top-up credits are purchased.

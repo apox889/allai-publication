@@ -1,0 +1,57 @@
+---
+title: "NVIDIA Releases Nemotron 3.5 Embed and Rerank (1B & 8B) for Visual and Text Retrieval"
+slug: "nvidia-nemotron-3-5-embed-rerank"
+published_at: "2026-12-04T02:30:00Z"
+updated_at: "2026-12-04T02:30:00Z"
+author_slug: "editorial-team"
+category: "quiet-releases"
+image:
+  url: "/images/news/nvidia-nemotron-3-5-embed-rerank.jpg"
+  alt: "NVIDIA Nemotron 3.5 Embed and Rerank multimodal retrieval architecture"
+
+original_reporting:
+  outlet_name: "arXiv:2612.02850 (NVIDIA Research)"
+  url: "https://arxiv.org/abs/2612.02850"
+  credit_prefix: "Via"
+
+what_actually_changed: "NVIDIA released open-weight 1B and 8B Nemotron 3.5 Embed and Rerank models under the commercial-friendly OpenMDW-1.1 license, unifying multilingual text and visual document retrieval in a single vector space."
+
+key_takeaways:
+  - "Visual + Text Compatibility: Nemotron 3.5 Embed indexes charts, tables, and scanned pages into the same dense vector space as plain text, preserving existing text indexes."
+  - "ViDoRe v3 & v3.1 Benchmarks: The 8B Embed model hits 61.17 nDCG@10 on ViDoRe v3 combined inputs, while Nemotron 3.5 Rerank 8B (BF16) reaches 60.49 nDCG@10 on ViDoRe v3.1."
+  - "Compact 1B & NVFP4 Variants: Nemotron-3.5-Embed-1B-BF16 scores 58.82 nDCG@10 on combined inputs (58.71 in quantized NVFP4) for high-throughput RAG pipelines."
+  - "Commercial Licensing: Weights are distributed under the OpenMDW License Agreement v1.1 (OpenMDW-1.1), permitting commercial deployment."
+
+artifacts:
+  - label: "arXiv Technical Report (2612.02850)"
+    type: "repo"
+    url: "https://arxiv.org/abs/2612.02850"
+  - label: "Sentence-Transformers Embed & Rerank Snippet"
+    type: "snippet"
+    code: |
+      from sentence_transformers import SentenceTransformer, CrossEncoder
+
+      embedder = SentenceTransformer("nvidia/Nemotron-3.5-Embed-8B-BF16")
+      reranker = CrossEncoder("nvidia/Nemotron-3.5-Rerank-8B-BF16", trust_remote_code=True)
+
+      embeddings = embedder.encode(["Revenue chart Q3", "Summary table"])
+      scores = reranker.predict([("Q3 margin", "Mars is red"), ("Q3 margin", "Q3 margin rose 4%")])
+
+is_sponsored: false
+sponsor_name: ""
+sponsor_disclosure: ""
+corrections: []
+---
+
+NVIDIA has published **Nemotron 3.5 Embed** and **Nemotron 3.5 Rerank**, a family of open-weight 1B and 8B retrieval models covering multilingual text and visual document pages. Via [the arXiv technical report (2612.02850)](https://arxiv.org/abs/2612.02850), the models convert decoder-only backbones using bidirectional attention, retrieval-aware pruning, and knowledge distillation under the OpenMDW-1.1 license.
+
+> **What Actually Changed:** Production RAG teams can now retrieve and rerank scanned PDFs, charts, and tables alongside plain text using a single 1B or 8B open-weight pipeline without rebuilding existing text indexes.
+
+- **Single-Vector Multimodal Indexing:** Nemotron 3.5 Embed processes raw page images, infographics, and text into one shared embedding space, avoiding brittle OCR-only ingestion pipelines.
+- **State-of-the-Art Visual Retrieval:** On ViDoRe v3 combined image-and-text inputs, the 8B Embed model scores 61.17 nDCG@10 while the 1B BF16 variant reaches 58.82 (and 58.71 in quantized NVFP4).
+- **Top-Ranked Reranking:** Nemotron 3.5 Rerank 8B (BF16) reached 60.49 nDCG@10 on ViDoRe v3.1 combined inputs, beating `Qwen-3-VL-Reranker-8B` (59.17).
+- **Drop-In Python Tooling:** Both 1B and 8B checkpoints load directly through `sentence-transformers>=5.4` and `transformers==5.20.0`, with `trust_remote_code=True` required for the cross-encoder reranker.
+
+### Practical Deployment Notes
+
+Teams running latency-sensitive agentic search can pair `nvidia/Nemotron-3.5-Embed-1B-BF16` (or its NVFP4 quantized checkpoint) for first-stage candidate recall with `nvidia/Nemotron-3.5-Rerank-1B-BF16` or `8B-BF16` for second-stage scoring. Because the models preserve text-index compatibility, existing vector databases can ingest visual page embeddings incrementally without full re-indexing.
